@@ -1845,9 +1845,9 @@ html { overflow-x: hidden; }
                                 </div>
                             </div>
                             <div class="tp-stats">
-                                <div class="tp-stat"><b data-stat="hs" data-kind="total">0</b><span>Players</span></div>
+                                <div class="tp-stat"><b data-stat="hs" data-kind="total">1</b><span>Players</span></div>
                                 <div class="tp-stat"><b data-stat="hs" data-kind="foreign">0</b><span>Foreign</span></div>
-                                <div class="tp-stat"><b data-stat="hs" data-kind="local">0</b><span>Local</span></div>
+                                <div class="tp-stat"><b data-stat="hs" data-kind="local">1</b><span>Local</span></div>
                             </div>
                         </div>
                         <div class="squad-roles" data-roles="hs"></div>
@@ -2340,14 +2340,22 @@ const SQUADS = {
     js: {
         captain: '',
         batters: [
-            { name: 'Cooper Connolly', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/3958-bbl.png', foreign: true, price: 5 },
             // { name: 'Overseas Player', img: 'https://example.com/photo2.jpg', foreign: true, price: 'Rs 2.5M' },
         ],
         bowlers: [],
         wk: [],
-        allrounders: []
+        allrounders: [
+            { name: 'Cooper Connolly', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/3958-bbl.png', foreign: true, price: 5 },
+        ]
     },
-    hs:  { captain: '', batters: [], bowlers: [], wk: [], allrounders: [] },
+    hs:  { captain: '', 
+          batters: [], 
+          bowlers: [], 
+          wk: [], 
+          allrounders: [
+            { name: 'Marcus Stoinis', img: '', foreign: false, price: 5 },
+          ] 
+    },
     rcb: { 
         captain: '', 
         batters: [
