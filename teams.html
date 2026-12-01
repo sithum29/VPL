@@ -1823,9 +1823,9 @@ html { overflow-x: hidden; }
                                 </div>
                             </div>
                             <div class="tp-stats">
-                                <div class="tp-stat"><b data-stat="js" data-kind="total">1</b><span>Players</span></div>
-                                <div class="tp-stat"><b data-stat="js" data-kind="foreign">1</b><span>Foreign</span></div>
-                                <div class="tp-stat"><b data-stat="js" data-kind="local">0</b><span>Local</span></div>
+                                <div class="tp-stat"><b data-stat="js" data-kind="total">3</b><span>Players</span></div>
+                                <div class="tp-stat"><b data-stat="js" data-kind="foreign">0</b><span>Foreign</span></div>
+                                <div class="tp-stat"><b data-stat="js" data-kind="local">3</b><span>Local</span></div>
                             </div>
                         </div>
                         <div class="squad-roles" data-roles="js"></div>
@@ -1845,9 +1845,9 @@ html { overflow-x: hidden; }
                                 </div>
                             </div>
                             <div class="tp-stats">
-                                <div class="tp-stat"><b data-stat="hs" data-kind="total">1</b><span>Players</span></div>
+                                <div class="tp-stat"><b data-stat="hs" data-kind="total">3</b><span>Players</span></div>
                                 <div class="tp-stat"><b data-stat="hs" data-kind="foreign">0</b><span>Foreign</span></div>
-                                <div class="tp-stat"><b data-stat="hs" data-kind="local">1</b><span>Local</span></div>
+                                <div class="tp-stat"><b data-stat="hs" data-kind="local">3</b><span>Local</span></div>
                             </div>
                         </div>
                         <div class="squad-roles" data-roles="hs"></div>
@@ -1867,9 +1867,9 @@ html { overflow-x: hidden; }
                                 </div>
                             </div>
                             <div class="tp-stats">
-                                <div class="tp-stat"><b data-stat="rcb" data-kind="total">1</b><span>Players</span></div>
-                                <div class="tp-stat"><b data-stat="rcb" data-kind="foreign">1</b><span>Foreign</span></div>
-                                <div class="tp-stat"><b data-stat="rcb" data-kind="local">0</b><span>Local</span></div>
+                                <div class="tp-stat"><b data-stat="rcb" data-kind="total">3</b><span>Players</span></div>
+                                <div class="tp-stat"><b data-stat="rcb" data-kind="foreign">0</b><span>Foreign</span></div>
+                                <div class="tp-stat"><b data-stat="rcb" data-kind="local">3</b><span>Local</span></div>
                             </div>
                         </div>
                         <div class="squad-roles" data-roles="rcb"></div>
@@ -1889,9 +1889,9 @@ html { overflow-x: hidden; }
                                 </div>
                             </div>
                             <div class="tp-stats">
-                                <div class="tp-stat"><b data-stat="srh" data-kind="total">1</b><span>Players</span></div>
+                                <div class="tp-stat"><b data-stat="srh" data-kind="total">3</b><span>Players</span></div>
                                 <div class="tp-stat"><b data-stat="srh" data-kind="foreign">1</b><span>Foreign</span></div>
-                                <div class="tp-stat"><b data-stat="srh" data-kind="local">0</b><span>Local</span></div>
+                                <div class="tp-stat"><b data-stat="srh" data-kind="local">2</b><span>Local</span></div>
                             </div>
                         </div>
                         <div class="squad-roles" data-roles="srh"></div>
@@ -1911,9 +1911,9 @@ html { overflow-x: hidden; }
                                 </div>
                             </div>
                             <div class="tp-stats">
-                                <div class="tp-stat"><b data-stat="aba" data-kind="total">0</b><span>Players</span></div>
+                                <div class="tp-stat"><b data-stat="aba" data-kind="total">2</b><span>Players</span></div>
                                 <div class="tp-stat"><b data-stat="aba" data-kind="foreign">0</b><span>Foreign</span></div>
-                                <div class="tp-stat"><b data-stat="aba" data-kind="local">0</b><span>Local</span></div>
+                                <div class="tp-stat"><b data-stat="aba" data-kind="local">2</b><span>Local</span></div>
                             </div>
                         </div>
                         <div class="squad-roles" data-roles="aba"></div>
@@ -2338,41 +2338,64 @@ if (document.readyState === 'loading') {
 <script>
 const SQUADS = {
     js: {
-        captain: '',
+        captain: 'David Warner',
         batters: [
-            // { name: 'Overseas Player', img: 'https://example.com/photo2.jpg', foreign: true, price: 'Rs 2.5M' },
+            { name: 'David Warner', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1189-bbl.png', foreign: false, price: 5 },
+            { name: 'Steve Smith', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1075-bbl.png', foreign: false, price: 5 },
         ],
         bowlers: [],
         wk: [],
         allrounders: [
-            { name: 'Cooper Connolly', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/3958-bbl.png', foreign: true, price: 5 },
+            { name: 'Cooper Connolly', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/3958-bbl.png', foreign: false, price: 5 },
         ]
     },
+    
     hs:  { captain: '', 
-          batters: [], 
+          batters: [
+            { name: 'Usman Khawaja', img: '', foreign: false, price: 5 },  
+            { name: 'Tim David', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/3619-bbl.png', foreign: false, price: 5 },
+          ], 
           bowlers: [], 
           wk: [], 
           allrounders: [
-            { name: 'Marcus Stoinis', img: '', foreign: false, price: 5 },
+            { name: 'Marcus Stoinis', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/320-bbl.png', foreign: false, price: 5 },
           ] 
     },
+    
     rcb: { 
         captain: '', 
         batters: [
-            { name: 'Mitchell Marsh', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/722-bbl.png', foreign: true, price: 5 },
+            { name: 'Mitchell Marsh', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/722-bbl.png', foreign: false, price: 5 },
         ], 
         bowlers: [], 
-        wk: [], 
-        allrounders: [] },
+        wk: [
+            { name: 'Sam Harper', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/841-bbl.png', foreign: false, price: 5 },
+        ], 
+        allrounders: [
+            { name: 'Jack Edwards', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1692-bbl.png', foreign: false, price: 5 },
+        ] },
+    
     srh: { 
         captain: '', 
         batters: [
             { name: 'Finn Allen', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/3149-bbl.png', foreign: true, price: 5 },
+            { name: 'Jake Fraser-Mcgurk', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/2911-bbl.png', foreign: false, price: 5 },
+            { name: 'Mitch Owen', img: '', foreign: false, price: 5 },
         ], 
         bowlers: [], 
         wk: [], 
         allrounders: [] },
-    aba: { captain: '', batters: [], bowlers: [], wk: [], allrounders: [] }
+    
+    aba: { 
+        captain: '', 
+        batters: [
+            { name: 'Matt Short', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1080-bbl.png', foreign: false, price: 5 },
+        ], 
+        bowlers: [], 
+        wk: [
+            { name: 'Alex Carey', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/291-bbl.png', foreign: false, price: 5 },
+        ], 
+        allrounders: [] }
 };
 
 /* ---------- renderer — no need to edit below this line ---------- */
