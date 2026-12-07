@@ -2162,7 +2162,7 @@ const VPL_LOGO = 'logo2.png';
    2. Create a new form, copy its endpoint, e.g.  https://formspree.io/f/abcdwxyz
    3. Paste it below (replace YOUR_FORM_ID).
    Submissions (including the icon upload) will arrive in your email inbox. */
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xjgpvlbj';
 
 /* ============================================================
    Helpers
@@ -2671,11 +2671,11 @@ const SQUADS = {
    🏟️  TEAM DIRECTORY — fixed for the season, no need to edit
    ============================================================ */
 const TEAMS = {
-    js:  { name: 'Jaffna Sharks',              short: 'JS',  logo: 'JS2.png',   stadium: 'JS-JSstadium2.png'  },
-    hs:  { name: 'Hobart Stallions',           short: 'HS',  logo: 'HS2.jpeg',  stadium: 'HS-HSstadium2.png'  },
-    rcb: { name: 'Royal Challengers Brisbane', short: 'RCB', logo: 'RCB2.jpeg', stadium: 'RCB-RCBstadium2.png' },
-    srh: { name: 'Sunrisers Hobart',           short: 'SRH', logo: 'SRC2.png',  stadium: 'SRH-SRHstadium2.png' },
-    aba: { name: 'Apex Bolt Assassins',        short: 'ABA', logo: 'ABA2.png',  stadium: 'ABA-ABAstadium2.png' }
+    js:  { name: 'Jaffna Sharks',              short: 'JS',  logo: 'JS2.png',   stadium: 'JSstadium2.png'  },
+    hs:  { name: 'Hobart Stallions',           short: 'HS',  logo: 'HS2.jpeg',  stadium: 'HSstadium2.png'  },
+    rcb: { name: 'Royal Challengers Brisbane', short: 'RCB', logo: 'RCB2.jpeg', stadium: 'RCBstadium2.png' },
+    srh: { name: 'Sunrisers Hobart',           short: 'SRH', logo: 'SRH2.png',  stadium: 'SRHstadium2.png' },
+    aba: { name: 'Apex Bolt Assassins',        short: 'ABA', logo: 'ABA2.png',  stadium: 'ABAstadium2.png' }
 };
 
 /* ============================================================
@@ -2695,8 +2695,8 @@ const MATCH_DATA = {
         matchNo: 1,
         round: 'Round 01',
         season: 'Season 02',
-        date: '12 Dec 2026',
-        venue: 'Venue TBA',            // ← home ground
+        date: '12 - 18 Dec 2026',
+        venue: 'Jaffna',            // ← home ground
         status: 'Upcoming'             // Upcoming | Live | Completed
     },
 
@@ -2713,9 +2713,13 @@ const MATCH_DATA = {
        featured: players from each franchise featuring in that BBL match.
        Write just the name, or { name: '…', pts: 0 } to show their points. */
     bblMatches: [
-        // { date: '12 Dec 2026', match: 'Team A vs Team B',
-        //   featured: { js: ['David Warner', 'Steve Smith'],
-        //               srh: [{ name: 'Example Player', pts: 45 }] } },
+        { date: '12 Dec 2026', match: 'Melbourne Renegades vs Perth Scorchers',
+          featured: { js: ['David Warner', 'Steve Smith'],
+                       srh: [{ name: 'Example Player' }] } 
+        { date: '12 Dec 2026', match: 'Melbourne Renegades vs Perth Scorchers',
+          featured: { js: ['David Warner', 'Steve Smith'],
+                       srh: [{ name: 'Example Player' }] }
+        },
     ],
 
     /* ---------- PLAYING XI ----------
@@ -2763,7 +2767,7 @@ const MATCH_DATA = {
    ⚙️  FORMSPREE — squad submission email
    Replace YOUR_FORM_ID with your Formspree form id
    ============================================================ */
-const SS_FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
+const SS_FORMSPREE_ENDPOINT = 'https://formspree.io/f/xjgpvlbj';
 
 /* ============================================================
    APP — no need to edit below this line
