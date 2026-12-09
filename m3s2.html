@@ -2679,6 +2679,30 @@ const TEAMS = {
 };
 
 /* ============================================================
+   🏏  BBL 2026-27 CLUB LOOKUP (from teams.html) — no need to edit
+   Used to auto-fill the Featured BBL Matches from the Playing XI.
+   ============================================================ */
+const BBL_CLUBS = {
+    ADS: 'Adelaide Strikers', BRH: 'Brisbane Heat', HBH: 'Hobart Hurricanes', MLR: 'Melbourne Renegades',
+    MLS: 'Melbourne Stars', PRS: 'Perth Scorchers', SYS: 'Sydney Sixers', SYT: 'Sydney Thunder'
+};
+const BBL_PLAYERS = {
+    ADS: ['Matt Short', 'Alex Carey', 'Mark Chapman', 'Jason Sangha', 'Liam Scott', 'Ben Stokes', 'Lloyd Pope', 'Henry Thornton', 'Jerrssis Wadia', 'Haris Rauf'],
+    BRH: ['Usman Khawaja', 'Marnus Labuschagne', 'Tim Robinson', 'Xavier Bartlett', 'Jimmy Peirson', 'Matthew Renshaw', 'Bevon Jacobs', 'Matt Kuhnemann', 'Jack Wildermuth', 'Nathan McSweeney', 'Michael Neser', 'Callum Vidler', 'Max Bryant', 'Spencer Johnson', 'Tom Curran'],
+    HBH: ['Adam Zampa', 'Tim David', 'Ben McDermott', 'Mitch Owen', 'Billy Stanlake', 'Shai Hope', 'Nathan Ellis', 'Riley Meredith', 'Beau Webster', 'Nikhil Chaudhary'],
+    MLR: ['Jason Behrendorff', 'Michael Archer', 'Tom Rogers', 'Jonny Bairstow', 'Mustafizur Rahman', 'Josh Brown', 'Jake Fraser-McGurk', 'Ben Manenti', 'Ollie Peake', 'Michael Bracewell', 'Will Sutherland'],
+    MLS: ['Glenn Maxwell', 'Peter Siddle', 'Craig Overton', 'Jamie Overton', 'Marcus Stoinis', 'Todd Murphy', 'Sam Harper', 'Finn Allen', 'Mitch Swepson', 'Hilton Cartwright'],
+    PRS: ['Zak Crawley', 'Cooper Connolly', 'Lance Morris', 'Joel Curtis', 'Mitch Marsh', 'Mahli Beardman', 'Aneurin Donald', 'Aaron Hardie', 'Ashton Agar', 'Will Malajczuk', 'Ashton Turner', 'Jhye Richardson'],
+    SYS: ['Steve Smith', 'Josh Philippe', 'Jake Scott', 'Chris Jordan', 'Sean Abbott', 'Ben Dwarshuis', 'Hayden Kerr', 'Joel Davies', 'Jack Edwards', 'Tim Seifert'],
+    SYT: ['David Warner', 'Sam Konstas', 'Tanveer Sangha', 'Sam Billings', 'Chris Green', 'Will Salzmann', 'Nic Maddinson', 'Daniel Sams', 'Cameron Bancroft', 'Lockie Ferguson', 'Trent Boult']
+};
+const BBL_NOTES = { 'Jason Behrendorff': 'OUT - INJURY' };
+const BBL_MAP = {};
+Object.keys(BBL_PLAYERS).forEach(function (code) {
+    BBL_PLAYERS[code].forEach(function (n) { BBL_MAP[n.toLowerCase()] = code; });
+});
+
+/* ============================================================
    ✏️✏️✏️  MATCH DATA — THIS IS THE ONLY PART YOU EDIT  ✏️✏️✏️
    ============================================================
    Copy this whole file, rename it m2s2.html / m3s2.html … and
@@ -2747,11 +2771,11 @@ const MATCH_DATA = {
             emergency: ['', '', '', '']
         },
         away: {
-            batters: ['', '', ''],
-            wk: [''],
-            allRounders: ['', '', ''],
-            bowlers: ['', '', '', ''],
-            emergency: ['', '', '', '']
+            batters: ['David Warner', 'Zak Crawley', 'Jason Sangha'],
+            wk: ['Jonny Bairstow'],
+            allRounders: ['Cooper Connolly', 'Ben Stokes', 'Chris Green'],
+            bowlers: ['Adam Zampa', 'Michael Archer', 'Lloyd Pope', 'Henry Thornton'],
+            emergency: ['Sam Konstas', 'Sam Billings', 'Will Salzmann', 'Tanveer Sangha']
         }
     },
 
@@ -2988,18 +3012,55 @@ const SS_FORMSPREE_ENDPOINT = 'https://formspree.io/f/xjgpvlbj';
             return;
         }
         byId('bbl-body').innerHTML = list.map(function (b) {
+            /* BBL clubs playing in this real match (found from the match title) */
+            var clubs = Object.keys(BBL_CLUBS).filter(function (c) {
+                return String(b.match || '').toLowerCase().indexOf(BBL_CLUBS[c].toLowerCase()) !== -1;
+            });
+            /* AUTO: everyone in the Playing XI (emergencies last) who plays for one of those clubs */
+            function autoPlayers(side) {
+                var xi = (MATCH_DATA.playingXI && MATCH_DATA.playingXI[side]) || {};
+                var out = [], seen = {};
+                ['batters', 'wk', 'allRounders', 'bowlers', 'emergency'].forEach(function (g) {
+                    (xi[g] || []).forEach(function (n) {
+                        var key = String(n || '').trim().toLowerCase();
+                        if (!key || seen[key]) return;
+                        var club = BBL_MAP[key];
+                        if (club && clubs.indexOf(club) !== -1) {
+                            seen[key] = 1;
+                            out.push({ name: String(n).trim(), emergency: g === 'emergency', club: club });
+                        }
+                    });
+                });
+                return out;
+            }
             function col(side) {
                 var t = teamOf(side);
-                var arr = (b.featured && (b.featured[sideKey(side)] || b.featured[side])) || [];
-                if (!arr.length) return '<div class="mp-bbl-col"><h5>' + (t.logo ? '<img src="' + esc(t.logo) + '" alt="" onerror="this.style.display=\'none\'">' : '') + esc(t.short) + '</h5><div class="mp-empty" style="padding:10px 12px;font-size:.82rem;">No featured players listed</div></div>';
+                var head = '<h5>' + (t.logo ? '<img src="' + esc(t.logo) + '" alt="" onerror="this.style.display=\'none\'">' : '') + esc(t.short) + '</h5>';
+                /* optional manual entries (old style) still work and can carry points */
+                var manual = (b.featured && (b.featured[sideKey(side)] || b.featured[side])) || [];
+                var ptsOf = {};
+                manual.forEach(function (it) {
+                    if (it && typeof it === 'object' && it.name && it.pts !== undefined) ptsOf[String(it.name).trim().toLowerCase()] = it.pts;
+                });
+                var arr = autoPlayers(side);
+                manual.forEach(function (it) {
+                    var n = typeof it === 'string' ? it : (it && it.name) || '';
+                    n = String(n).trim();
+                    if (n && !arr.some(function (a) { return a.name.toLowerCase() === n.toLowerCase(); })) arr.push({ name: n, emergency: false });
+                });
+                if (!arr.length) {
+                    var xi = (MATCH_DATA.playingXI && MATCH_DATA.playingXI[side]) || {};
+                    var announced = Object.keys(xi).some(function (g) { return (xi[g] || []).some(function (n) { return String(n || '').trim(); }); });
+                    return '<div class="mp-bbl-col">' + head + '<div class="mp-empty" style="padding:10px 12px;font-size:.82rem;">' + (announced ? 'No players in this BBL match' : 'Playing XI not announced yet') + '</div></div>';
+                }
                 var rows = arr.map(function (it) {
-                    var name = typeof it === 'string' ? it : (it && it.name) || '';
-                    var pts = (it && typeof it === 'object' && it.pts !== undefined) ? it.pts : null;
-                    if (!name) return '';
-                    return '<div class="mp-fp">' + avatar(name) + '<span class="mp-fp-name">' + esc(name) + '</span>' +
-                        (pts !== null ? '<span class="mp-fp-pts">' + esc(pts) + (isFinite(pts) ? ' pts' : '') + '</span>' : '') + '</div>';
+                    var pts = ptsOf[it.name.toLowerCase()];
+                    var tag = it.emergency ? '<span style="flex:0 0 auto;padding:1px 7px;border-radius:999px;font-family:Rajdhani,sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0b1410;background:#f59e0b;">Emergency</span>' : '';
+                    var note = BBL_NOTES[it.name] ? '<span style="flex:0 0 auto;padding:1px 7px;border-radius:999px;font-family:Rajdhani,sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.06em;color:#fff;background:#ef4444;">' + esc(BBL_NOTES[it.name]) + '</span>' : '';
+                    return '<div class="mp-fp">' + avatar(it.name) + '<span class="mp-fp-name">' + esc(it.name) + '</span>' + tag + note +
+                        (pts !== undefined ? '<span class="mp-fp-pts">' + esc(pts) + (isFinite(pts) ? ' pts' : '') + '</span>' : '') + '</div>';
                 }).join('');
-                return '<div class="mp-bbl-col"><h5>' + (t.logo ? '<img src="' + esc(t.logo) + '" alt="" onerror="this.style.display=\'none\'">' : '') + esc(t.short) + '</h5>' + rows + '</div>';
+                return '<div class="mp-bbl-col">' + head + rows + '</div>';
             }
             return '<div class="mp-bbl">' +
                 '<div class="mp-bbl-head">' +
