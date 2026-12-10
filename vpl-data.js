@@ -1,0 +1,291 @@
+/* ==========================================================================
+   VPL SEASON 02 - DATA FILE.  This is the ONLY file you edit during the season.
+   After a match, add ONE entry to RESULTS below. Everything else updates itself:
+   points table, NRR, form, playoffs bracket, stats, awards, match pages,
+   matches page, countdown bar, player profiles.
+   ========================================================================== */
+
+/* 1) RESULTS  - one line per player: 'Exact Name': [bat pts, bowl pts, field pts, 'note', RUNS, WICKETS]  (runs & wickets feed the V-Power / V-Strike tables; if left out they are read from the note: '72(45)' = 72 runs, '2/31' = 2 wickets)
+   s: 'Live' (shows a live score) or 'Completed'.   h = home team, a = away team.
+   Captain points are doubled automatically.  Optional: potm:'Name'.
+      Example:
+   1: { s:'Completed',
+        h:{ 'David Warner':[40,0,5,'72(45)',72,0], 'Steve Smith':[22,0,0] },
+        a:{ 'Heinrich Klaasen':[35,0,10] } },
+*/
+var VPL_RESULTS = {
+
+};
+
+/* 2) SETTINGS */
+var VPL_SETTINGS = {
+  winPts: 2, drawPts: 1,          // ladder points (loss = 0). No playoffs: top of the table after all 30 matches is champion
+  capMult: 2,                     // captain multiplier
+  /* CAPTAIN CHANGES: if a team changes captain, change `captain:` in VPL_SQUADS AND add a line here
+     so earlier matches keep their original captain. [first match no. the captain applies from, 'Name'].
+     Example:  js: [[1,'David Warner'],[12,'Steve Smith']]   (Smith is 2x from match 12 onward) */
+  captainHistory: {
+    // js: [[1,'David Warner'],[12,'Steve Smith']],
+  },
+  announce: [ 'Welcome to VPL Season 02 - BBL 2026-27!' ],   // shown in the bottom bar
+  injuries: {                     // 'Player Name': 'Injured' | 'Doubtful' | 'National Duty' | 'Rested'
+    // 'Steve Smith': 'Doubtful',
+  }
+};
+
+/* 3) FIXTURES & TEAMS (auto-extracted from matches.html - no need to touch) */
+var VPL_TEAMS = {"js": {"name": "Jaffna Sharks", "short": "JS"}, "hs": {"name": "Hobart Stallions", "short": "HS"}, "rcb": {"name": "Royal Challengers Brisbane", "short": "RCB"}, "srh": {"name": "Sunrisers Hobart", "short": "SRH"}, "aba": {"name": "Apex Bolt Assassins", "short": "ABA"}};
+var VPL_ROUNDS = [["2026-12-12", "2026-12-18"], ["2026-12-19", "2026-12-24"], ["2026-12-26", "2026-12-29"], ["2026-12-30", "2027-01-01"], ["2027-01-02", "2027-01-04"], ["2027-01-05", "2027-01-08"], ["2027-01-09", "2027-01-11"], ["2027-01-12", "2027-01-15"], ["2027-01-16", "2027-01-17"]];   // [start, end] of Round 1..9
+var VPL_FIX = [[1, "js", "srh", 1], [2, "aba", "hs", 1], [3, "rcb", "js", 1], [4, "srh", "rcb", 2], [5, "hs", "js", 2], [6, "aba", "srh", 2], [7, "rcb", "aba", 3], [8, "srh", "js", 3], [9, "hs", "rcb", 3], [10, "aba", "srh", 4], [11, "rcb", "hs", 4], [12, "js", "aba", 4], [13, "hs", "js", 5], [14, "aba", "rcb", 5], [15, "srh", "hs", 5], [16, "js", "aba", 6], [17, "rcb", "srh", 6], [18, "hs", "js", 6], [19, "srh", "hs", 7], [20, "aba", "rcb", 7], [21, "js", "srh", 7], [22, "hs", "aba", 7], [23, "rcb", "srh", 8], [24, "hs", "aba", 8], [25, "js", "rcb", 8], [26, "srh", "js", 8], [27, "aba", "rcb", 9], [28, "rcb", "hs", 9], [29, "srh", "js", 9], [30, "hs", "aba", 9]];      // [match no, home, away, round]
+
+/* 4) SQUADS (single source for teams.html, match pages, stats and search) */
+var VPL_SQUADS = {
+    js: {
+        captain: 'David Warner',
+        batters: [
+            { name: 'David Warner', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1189-bbl.png', foreign: false, price: 5 },
+            { name: 'Steve Smith', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1075-bbl.png', foreign: false, price: 5 },
+            { name: 'Sam Konstas', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/13931-bbl.png', foreign: false, price: 2 },
+            { name: 'Zak Crawley', img: '', foreign: true, price: 0.85 },
+            { name: 'Jason Sangha', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/799-bbl.png', foreign: false, price: 0.2 },
+        ],
+        bowlers: [
+            { name: 'Adam Zampa', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/852-bbl.png', foreign: false, price: 23.2 },
+            { name: 'Jason Behrendorff', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/965-bbl.png', foreign: false, price: 6.2 },
+            { name: 'Michael Archer', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/21226-bbl.png', foreign: false, price: 1.4 },
+            { name: 'Lloyd Pope', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/796-bbl.png', foreign: false, price: 0.75 },
+            { name: 'Tanveer Sangha', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/2914-bbl.png', foreign: false, price: 0.3 },
+            { name: 'Henry Thornton', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/887-bbl.png', foreign: false, price: 0.2 },
+            { name: 'Tom Rogers', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/995-bbl.png', foreign: false, price: 0.2 },
+        ],
+        wk: [
+            { name: 'Jonny Bairstow', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/195-bbl.png', foreign: true, price: 11.5 },
+            { name: 'Sam Billings', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/112-bbl.png', foreign: true, price: 6.3 },
+        ],
+        allrounders: [
+            { name: 'Ben Stokes', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/196-bbl.png', foreign: true, price: 20 },
+            { name: 'Chris Green', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/999-bbl.png', foreign: false, price: 6.35 },
+            { name: 'Cooper Connolly', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/3958-bbl.png', foreign: false, price: 5 },
+            { name: 'Will Salzmann', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/2284-bbl.png', foreign: false, price: 0.3 },
+        ]
+    },
+    hs: {
+        captain: 'Josh Philippe',
+        batters: [
+            { name: 'Travis Head', img: '', foreign: false, price: 16.3 },
+            { name: 'Glenn Maxwell', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/591-bbl.png', foreign: false, price: 11.4 },
+            { name: 'Usman Khawaja', img: '', foreign: false, price: 5 },
+            { name: 'Tim David', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/3619-bbl.png', foreign: false, price: 5 },
+            { name: 'Marnus Labuschagne', img: '', foreign: false, price: 1 },
+            { name: 'Tim Robinson', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/8421-bbl.png', foreign: true, price: 0.5 },
+        ],
+        bowlers: [
+            { name: 'Xavier Bartlett', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/877-bbl.png', foreign: false, price: 6.1 },
+            { name: 'Mustafizur Rahman', img: '', foreign: true, price: 5.3 },
+            { name: 'Peter Siddle', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/20-bbl.png', foreign: false, price: 1.4 },
+            { name: 'Craig Overton', img: '', foreign: true, price: 0.55 },
+            { name: 'Lance Morris', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/4004-bbl.png', foreign: false, price: 0.25 },
+        ],
+        wk: [
+            { name: 'Jimmy Peirson', img: '', foreign: false, price: 10.9 },
+            { name: 'Josh Philippe', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1612-bbl.png', foreign: false, price: 10.2 },
+            { name: 'Joel Curtis', img: '', foreign: false, price: 0.2 },
+        ],
+        allrounders: [
+            { name: 'Jamie Overton', img: '', foreign: true, price: 5.4 },
+            { name: 'Marcus Stoinis', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/320-bbl.png', foreign: false, price: 5 },
+            { name: 'Jerrssis Wadia', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/17219-bbl.png', foreign: false, price: 0.3 },
+            { name: 'Jake Scott', img: '', foreign: false, price: 0.2 },
+        ]
+    },
+    rcb: {
+        captain: 'Mitch Marsh',
+        batters: [
+            { name: 'Mark Chapman', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/985-bbl.png', foreign: true, price: 8.9 },
+            { name: 'Mitch Marsh', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/722-bbl.png', foreign: false, price: 5 },
+            { name: 'Matthew Renshaw', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/290-bbl.png', foreign: false, price: 3.9 },
+            { name: 'Bevon Jacobs', img: '', foreign: true, price: 0.5 },
+            { name: 'Nic Maddinson', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/859-bbl.png', foreign: false, price: 0.5 },
+        ],
+        bowlers: [
+            { name: 'Chris Jordan', img: '', foreign: true, price: 16.4 },
+            { name: 'Sean Abbott', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1003-bbl.png', foreign: false, price: 8 },
+            { name: 'Ben Dwarshuis', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/770-bbl.png', foreign: false, price: 7.7 },
+            { name: 'Matt Kuhnemann', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/833-bbl.png', foreign: false, price: 2.4 },
+            { name: 'Haris Rauf', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/3928-bbl.png', foreign: true, price: 1.4 },
+            { name: 'Hayden Kerr', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/2388-bbl.png', foreign: false, price: 0.4 },
+            { name: 'Todd Murphy', img: '', foreign: false, price: 0.35 },
+        ],
+        wk: [
+            { name: 'Ben McDermott', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/776-bbl.png', foreign: false, price: 6.7 },
+            { name: 'Sam Harper', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/841-bbl.png', foreign: false, price: 5 },
+        ],
+        allrounders: [
+            { name: 'Joel Davies', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/2276-bbl.png', foreign: false, price: 6.4 },
+            { name: 'Jack Wildermuth', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/349-bbl.png', foreign: false, price: 5.4 },
+            { name: 'Liam Scott', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/2912-bbl.png', foreign: false, price: 5.3 },
+            { name: 'Jack Edwards', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1692-bbl.png', foreign: false, price: 5 },
+        ]
+    },
+    srh: {
+        captain: '',
+        batters: [
+            { name: 'Josh Brown', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/11132-bbl.png', foreign: false, price: 5 },
+            { name: 'Finn Allen', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/3149-bbl.png', foreign: true, price: 5 },
+            { name: 'Jake Fraser-McGurk', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/2911-bbl.png', foreign: false, price: 5 },
+            { name: 'Mitch Owen', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/3960-bbl.png', foreign: false, price: 5 },
+            { name: 'Nathan McSweeney', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1683-bbl.png', foreign: false, price: 0.65 },
+        ],
+        bowlers: [
+            { name: 'Mahli Beardman', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/11619-bbl.png', foreign: false, price: 3.9 },
+            { name: 'Michael Neser', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/293-bbl.png', foreign: false, price: 2.55 },
+            { name: 'Mitch Swepson', img: '', foreign: false, price: 0.75 },
+            { name: 'Billy Stanlake', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/296-bbl.png', foreign: false, price: 0.3 },
+            { name: 'Ben Manenti', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/2007-bbl.png', foreign: false, price: 0.3 },
+            { name: 'Callum Vidler', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/11469-bbl.png', foreign: false, price: 0.2 },
+        ],
+        wk: [
+            { name: 'Tim Seifert', img: '', foreign: true, price: 11.3 },
+            { name: 'Shai Hope', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/699-bbl.png', foreign: true, price: 9 },
+            { name: 'Aneurin Donald', img: '', foreign: true, price: 0.5 },
+        ],
+        allrounders: [
+            { name: 'Aaron Hardie', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/2118-bbl.png', foreign: false, price: 2 },
+            { name: 'Ashton Agar', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/292-bbl.png', foreign: false, price: 2 },
+            { name: 'Daniel Sams', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1294-bbl.png', foreign: false, price: 0.75 },
+            { name: 'Will Malajczuk', img: '', foreign: false, price: 0.4 },
+        ]
+    },
+    aba: {
+        captain: 'Matt Short',
+        batters: [
+            { name: 'Matt Short', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1080-bbl.png', foreign: false, price: 5 },
+            { name: 'Hilton Cartwright', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1053-bbl.png', foreign: false, price: 2 },
+            { name: 'Ashton Turner', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1032-bbl.png', foreign: false, price: 1 },
+            { name: 'Cameron Bancroft', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/783-bbl.png', foreign: false, price: 1 },
+            { name: 'Max Bryant', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/925-bbl.png', foreign: false, price: 0.75 },
+            { name: 'Ollie Peake', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/14838-bbl.png', foreign: false, price: 0.5 },
+        ],
+        bowlers: [
+            { name: 'Nathan Ellis', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/3531-bbl.png', foreign: false, price: 12.1 },
+            { name: 'Lockie Ferguson', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/65-bbl.png', foreign: true, price: 9.1 },
+            { name: 'Trent Boult', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1164-bbl.png', foreign: true, price: 6.8 },
+            { name: 'Spencer Johnson', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1082-bbl.png', foreign: false, price: 5.7 },
+            { name: 'Riley Meredith', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1125-bbl.png', foreign: false, price: 5.45 },
+            { name: 'Jhye Richardson', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/294-bbl.png', foreign: false, price: 2.9 },
+        ],
+        wk: [
+            { name: 'Alex Carey', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/291-bbl.png', foreign: false, price: 5 },
+        ],
+        allrounders: [
+            { name: 'Beau Webster', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1097-bbl.png', foreign: false, price: 5.9 },
+            { name: 'Tom Curran', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/475-bbl.png', foreign: true, price: 5.5 },
+            { name: 'Nikhil Chaudhary', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/14435-bbl.png', foreign: false, price: 5.3 },
+            { name: 'Michael Bracewell', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/3693-bbl.png', foreign: true, price: 5.1 },
+            { name: 'Will Sutherland', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1193-bbl.png', foreign: false, price: 3.2 },
+        ]
+    }
+};
+
+window.VPL = { CFG:VPL_SETTINGS, R:VPL_RESULTS, TEAMS:VPL_TEAMS, ROUNDS:VPL_ROUNDS, FIX:VPL_FIX, SQUADS:VPL_SQUADS };
+
+/* 5) ARCHIVE - past seasons + owners. Season 02 is added automatically. Add a new season here next year. */
+window.VPL.ARCHIVE = {
+ "owners": {
+  "js": "Anuhas",
+  "hs": "Faith",
+  "rcb": "Kawidu",
+  "srh": "Rishel",
+  "aba": "Sithum"
+ },
+ "seasons": [
+  {
+   "season": "Season 01",
+   "champ": "js",
+   "runner": "srh",
+   "rows": [
+    {
+     "k": "js",
+     "name": "Jaffna Sharks",
+     "m": 18,
+     "w": 12,
+     "l": 6,
+     "t": 0,
+     "p": 24,
+     "nrr": 2493
+    },
+    {
+     "k": "srh",
+     "name": "Sunrisers Colombo",
+     "m": 18,
+     "w": 11,
+     "l": 7,
+     "t": 0,
+     "p": 22,
+     "nrr": 2045
+    },
+    {
+     "k": "rcb",
+     "name": "Royal Challengers Galle",
+     "m": 18,
+     "w": 9,
+     "l": 9,
+     "t": 0,
+     "p": 18,
+     "nrr": 217
+    },
+    {
+     "k": "aba",
+     "name": "Apex Bolt Assassins",
+     "m": 18,
+     "w": 8,
+     "l": 10,
+     "t": 0,
+     "p": 16,
+     "nrr": -2220
+    },
+    {
+     "k": "hs",
+     "name": "Rajasthan Stallions",
+     "m": 18,
+     "w": 5,
+     "l": 13,
+     "t": 0,
+     "p": 10,
+     "nrr": -2555
+    }
+   ]
+  }
+ ]
+};
+
+/* 6) BBL CLUBS / PLAYERS / NOTES - single source for teams.html and every match page.
+   New signing?  Add the player's name under their BBL club code in PLAYERS (NONE = not in the BBL).
+   NOTES = red tag on a player's card, e.g. 'Player Name': 'OUT - INJURY'. */
+window.VPL.BBL = {
+CLUBS: {
+    ADS:  { name: 'Adelaide Strikers',  color: '#38bdf8' },
+    BRH:  { name: 'Brisbane Heat',      color: '#2dd4bf' },
+    HBH:  { name: 'Hobart Hurricanes',  color: '#c084fc' },
+    MLR:  { name: 'Melbourne Renegades',color: '#f87171' },
+    MLS:  { name: 'Melbourne Stars',    color: '#4ade80' },
+    PRS:  { name: 'Perth Scorchers',    color: '#fb923c' },
+    SYS:  { name: 'Sydney Sixers',      color: '#f472b6' },
+    SYT:  { name: 'Sydney Thunder',     color: '#facc15' },
+    NONE: { name: 'Not in a BBL 2026-27 squad', color: '#94a3b8' }
+},
+PLAYERS: {
+    ADS: ['Matt Short', 'Alex Carey', 'Mark Chapman', 'Jason Sangha', 'Liam Scott', 'Ben Stokes', 'Lloyd Pope', 'Henry Thornton', 'Jerrssis Wadia', 'Haris Rauf'],
+    BRH: ['Usman Khawaja', 'Marnus Labuschagne', 'Tim Robinson', 'Xavier Bartlett', 'Jimmy Peirson', 'Matthew Renshaw', 'Bevon Jacobs', 'Matt Kuhnemann', 'Jack Wildermuth', 'Nathan McSweeney', 'Michael Neser', 'Callum Vidler', 'Max Bryant', 'Spencer Johnson', 'Tom Curran'],
+    HBH: ['Adam Zampa', 'Tim David', 'Ben McDermott', 'Mitch Owen', 'Billy Stanlake', 'Shai Hope', 'Nathan Ellis', 'Riley Meredith', 'Beau Webster', 'Nikhil Chaudhary'],
+    MLR: ['Jason Behrendorff', 'Michael Archer', 'Tom Rogers', 'Jonny Bairstow', 'Mustafizur Rahman', 'Josh Brown', 'Jake Fraser-McGurk', 'Ben Manenti', 'Ollie Peake', 'Michael Bracewell', 'Will Sutherland'],
+    MLS: ['Glenn Maxwell', 'Peter Siddle', 'Craig Overton', 'Jamie Overton', 'Marcus Stoinis', 'Todd Murphy', 'Sam Harper', 'Finn Allen', 'Mitch Swepson', 'Hilton Cartwright'],
+    PRS: ['Zak Crawley', 'Cooper Connolly', 'Lance Morris', 'Joel Curtis', 'Mitch Marsh', 'Mahli Beardman', 'Aneurin Donald', 'Aaron Hardie', 'Ashton Agar', 'Will Malajczuk', 'Ashton Turner', 'Jhye Richardson'],
+    SYS: ['Steve Smith', 'Josh Philippe', 'Jake Scott', 'Chris Jordan', 'Sean Abbott', 'Ben Dwarshuis', 'Hayden Kerr', 'Joel Davies', 'Jack Edwards', 'Tim Seifert'],
+    SYT: ['David Warner', 'Sam Konstas', 'Tanveer Sangha', 'Sam Billings', 'Chris Green', 'Will Salzmann', 'Nic Maddinson', 'Daniel Sams', 'Cameron Bancroft', 'Lockie Ferguson', 'Trent Boult'],
+    NONE: ['Travis Head']
+},
+NOTES: {
+    'Jason Behrendorff': 'OUT - INJURY'
+}
+};
