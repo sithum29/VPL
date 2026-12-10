@@ -1956,7 +1956,7 @@ html { overflow-x: hidden; }
 
 </style>
 <script src="vpl-data.js"></script>
-<script src="vpl-engine.js" defer></script>
+<script src="vpl-engine.js"></script>
 </head>
 <body data-page="matches">
 
@@ -2540,7 +2540,8 @@ const TEAMS = {
    🏏  BBL 2026-27 CLUB LOOKUP (from teams.html) — no need to edit
    Used to auto-fill the Featured BBL Matches from the Playing XI.
    ============================================================ */
-const BBL_CLUBS = VPL.BBL.CLUBS;
+const BBL_CLUBS = {};
+Object.keys(VPL.BBL.CLUBS).forEach(function (k) { if (k !== 'NONE') BBL_CLUBS[k] = VPL.BBL.CLUBS[k].name; });
 const BBL_PLAYERS = VPL.BBL.PLAYERS;
 const BBL_NOTES = VPL.BBL.NOTES;
 const BBL_MAP = {};
@@ -2651,7 +2652,7 @@ const MATCH_DATA = {
    Replace YOUR_FORM_ID with your Formspree form id
    ============================================================ */
 const SS_FORMSPREE_ENDPOINT = 'https://formspree.io/f/xjgpvlbj';
-if (window.VPL) VPL.apply(MATCH_DATA);   /* pulls results from vpl-data.js */
+if (window.VPL && VPL.apply) VPL.apply(MATCH_DATA);   /* pulls results from vpl-data.js */
 
 /* ============================================================
    APP — no need to edit below this line
