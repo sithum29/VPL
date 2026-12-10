@@ -1645,6 +1645,8 @@ html { overflow-x: hidden; }
 }
 
 </style>
+<script src="vpl-data.js"></script>
+<script src="vpl-engine.js" defer></script>
 </head>
 <body data-page="matches">
 
@@ -1671,6 +1673,7 @@ html { overflow-x: hidden; }
                         <button class="nav-more-btn" type="button"><i class="fas fa-ellipsis-vertical"></i>MORE <i class="fas fa-chevron-down"></i></button>
                         <div class="dropdown-menu">
                             <a href="stats.html" class="dropdown-item"><i class="fas fa-chart-line"></i>Stats</a>
+                <a href="archive.html" class="dropdown-item"><i class="fas fa-landmark"></i>Archive</a>
                             <a href="auction.html" class="dropdown-item"><i class="fas fa-gavel"></i>Auction</a>
                             <a href="venues.html" class="dropdown-item"><i class="fas fa-location-dot"></i>Venues</a>
                             <a href="rules.html" class="dropdown-item"><i class="fas fa-scale-balanced"></i>Rules</a>
@@ -1688,6 +1691,7 @@ html { overflow-x: hidden; }
                 <a href="teams.html" class="mobile-link"><i class="fas fa-shield-halved"></i>Teams</a>
                 <div class="mobile-sub-label">More Options</div>
                 <a href="stats.html" class="mobile-link"><i class="fas fa-chart-line"></i>Stats</a>
+                <a href="archive.html" class="mobile-link"><i class="fas fa-landmark"></i>Archive</a>
                 <a href="auction.html" class="mobile-link"><i class="fas fa-gavel"></i>Auction</a>
                 <a href="venues.html" class="mobile-link"><i class="fas fa-location-dot"></i>Venues</a>
                 <a href="rules.html" class="mobile-link"><i class="fas fa-scale-balanced"></i>Rules</a>
@@ -1700,7 +1704,7 @@ html { overflow-x: hidden; }
         <div class="container page-hero-inner">
             <div class="page-kicker">Season 02 · BBL 2026-27</div>
             <h1 class="page-title">Fixtures &amp; <span class="gold-text">Results</span></h1>
-            <p class="page-sub">All 30 league matches are locked in — 9 rounds from 12 Dec 2026 to 17 Jan 2027, with the Grand Final on 26 January 2027.</p>
+            <p class="page-sub">All 30 league matches are locked in — 9 rounds from 12 Dec 2026 to 17 Jan 2027, and the champion is the team on top of the table after all 30 matches (no playoffs).</p>
         </div>
     </section>
 
@@ -1711,7 +1715,7 @@ html { overflow-x: hidden; }
                 <span class="badge badge-gold"><i class="fas fa-calendar-check"></i>Fixtures Confirmed</span>
                 <span class="badge badge-cyan"><i class="fas fa-handshake"></i>30 League Matches</span>
                 <span class="badge badge-green"><i class="fas fa-layer-group"></i>9 Rounds</span>
-                <span class="badge badge-gold"><i class="fas fa-trophy"></i>Grand Final · 26 Jan 2027</span>
+                <span class="badge badge-gold"><i class="fas fa-trophy"></i>Champion decided after Round 09</span>
             </div>
         </div>
     </section>
@@ -2467,10 +2471,10 @@ html { overflow-x: hidden; }
             <!-- ================= GRAND FINAL ================= -->
             <div class="final-banner" id="grand-final">
                 <div class="fb-trophy"><i class="fas fa-trophy"></i></div>
-                <h2>GRAND FINAL</h2>
-                <div class="fb-date">26 JANUARY 2027</div>
-                <p>The Season 02 champion will be decided on <strong>26 January 2027</strong>. There is no league match on this date — the finalists will be confirmed once Round 09 is complete.</p>
-                <span class="badge badge-gold"><i class="fas fa-hourglass-half"></i>Awaiting finalists</span>
+                <h2>SEASON CHAMPIONS</h2>
+                <div class="fb-date">AFTER ALL 30 MATCHES</div>
+                <p>There are no playoffs. The team on top of the points table after all 30 league matches is the Season 02 champion.</p>
+                <span class="badge badge-gold"><i class="fas fa-hourglass-half"></i>Awaiting champion</span>
             </div>
         </div>
     </section>
