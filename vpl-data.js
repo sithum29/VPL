@@ -139,7 +139,7 @@ var VPL_SQUADS = {
         ],
         bowlers: [
             { name: 'Mahli Beardman', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/11619-bbl.png', foreign: false, price: 3.9 },
-            { name: 'Michael Neser', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/293-bbl.png', foreign: false, price: 2.55 },
+            { name: 'Nathan McAndrew', img: '', foreign: false, price: 0.5 },
             { name: 'Mitch Swepson', img: '', foreign: false, price: 0.75 },
             { name: 'Billy Stanlake', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/296-bbl.png', foreign: false, price: 0.3 },
             { name: 'Ben Manenti', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/2007-bbl.png', foreign: false, price: 0.3 },
