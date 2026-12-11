@@ -52,7 +52,7 @@ var VPL_SQUADS = {
         ],
         bowlers: [
             { name: 'Adam Zampa', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/852-bbl.png', foreign: false, price: 23.2 },
-            { name: 'Jason Behrendorff', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/965-bbl.png', foreign: false, price: 6.2 },
+            { name: 'Fergus ONeill', img: '', foreign: false, price: 0.5 },
             { name: 'Michael Archer', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/21226-bbl.png', foreign: false, price: 1.4 },
             { name: 'Lloyd Pope', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/796-bbl.png', foreign: false, price: 0.75 },
             { name: 'Tanveer Sangha', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/2914-bbl.png', foreign: false, price: 0.3 },
@@ -279,14 +279,14 @@ PLAYERS: {
     ADS: ['Matt Short', 'Alex Carey', 'Mark Chapman', 'Jason Sangha', 'Liam Scott', 'Ben Stokes', 'Lloyd Pope', 'Henry Thornton', 'Jerrssis Wadia', 'Haris Rauf', 'Nathan McAndrew'],
     BRH: ['Usman Khawaja', 'Marnus Labuschagne', 'Tim Robinson', 'Xavier Bartlett', 'Jimmy Peirson', 'Matthew Renshaw', 'Bevon Jacobs', 'Matt Kuhnemann', 'Jack Wildermuth', 'Nathan McSweeney', 'Callum Vidler', 'Max Bryant', 'Spencer Johnson', 'Tom Curran'],
     HBH: ['Adam Zampa', 'Tim David', 'Ben McDermott', 'Mitch Owen', 'Billy Stanlake', 'Shai Hope', 'Nathan Ellis', 'Riley Meredith', 'Beau Webster', 'Nikhil Chaudhary'],
-    MLR: ['Jason Behrendorff', 'Michael Archer', 'Tom Rogers', 'Jonny Bairstow', 'Mustafizur Rahman', 'Josh Brown', 'Jake Fraser-McGurk', 'Ben Manenti', 'Ollie Peake', 'Michael Bracewell', 'Will Sutherland', 'Chris Lynn'],
+    MLR: ['Michael Archer', 'Tom Rogers', 'Jonny Bairstow', 'Mustafizur Rahman', 'Josh Brown', 'Jake Fraser-McGurk', 'Ben Manenti', 'Ollie Peake', 'Michael Bracewell', 'Will Sutherland', 'Chris Lynn'],
     MLS: ['Glenn Maxwell', 'Peter Siddle', 'Craig Overton', 'Jamie Overton', 'Marcus Stoinis', 'Todd Murphy', 'Sam Harper', 'Finn Allen', 'Mitch Swepson', 'Hilton Cartwright'],
     PRS: ['Zak Crawley', 'Cooper Connolly', 'Lance Morris', 'Joel Curtis', 'Mitch Marsh', 'Mahli Beardman', 'Aneurin Donald', 'Aaron Hardie', 'Ashton Agar', 'Will Malajczuk', 'Ashton Turner', 'Jhye Richardson'],
-    SYS: ['Steve Smith', 'Josh Philippe', 'Jake Scott', 'Chris Jordan', 'Sean Abbott', 'Ben Dwarshuis', 'Hayden Kerr', 'Joel Davies', 'Jack Edwards', 'Tim Seifert'],
+    SYS: ['Steve Smith', 'Josh Philippe', 'Jake Scott', 'Chris Jordan', 'Sean Abbott', 'Ben Dwarshuis', 'Hayden Kerr', 'Joel Davies', 'Jack Edwards', 'Tim Seifert', 'Fergus ONeill'],
     SYT: ['David Warner', 'Sam Konstas', 'Tanveer Sangha', 'Sam Billings', 'Chris Green', 'Will Salzmann', 'Nic Maddinson', 'Daniel Sams', 'Cameron Bancroft', 'Lockie Ferguson', 'Trent Boult'],
 },
 NOTES: {
-    'Jason Behrendorff': 'OUT - INJURY'
+    
 }
 };
 
