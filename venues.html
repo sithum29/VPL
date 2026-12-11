@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#03150b">
     <title>Venues | VPL Season 02</title>
-    <meta name="description" content="VPL Season 02 venues — Australian home grounds of the franchises, Big Bash League 2026-27.">
+    <meta name="description" content="VPL Season 02 venues - five home grounds and ground stats.">
 
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -1449,8 +1449,10 @@ body { overflow-x: hidden; }
 }
 
 </style>
+<script src="vpl-data.js"></script>
+<script src="vpl-engine.js"></script>
 </head>
-<body data-page="venues">
+<body data-page="points">
 
     <!-- ================= HEADER ================= -->
     <header class="glass-header">
@@ -1475,6 +1477,7 @@ body { overflow-x: hidden; }
                         <button class="nav-more-btn" type="button"><i class="fas fa-ellipsis-vertical"></i>MORE <i class="fas fa-chevron-down"></i></button>
                         <div class="dropdown-menu">
                             <a href="stats.html" class="dropdown-item"><i class="fas fa-chart-line"></i>Stats</a>
+                <a href="archive.html" class="dropdown-item"><i class="fas fa-landmark"></i>Archive</a>
                             <a href="auction.html" class="dropdown-item"><i class="fas fa-gavel"></i>Auction</a>
                             <a href="venues.html" class="dropdown-item"><i class="fas fa-location-dot"></i>Venues</a>
                             <a href="rules.html" class="dropdown-item"><i class="fas fa-scale-balanced"></i>Rules</a>
@@ -1492,8 +1495,9 @@ body { overflow-x: hidden; }
                 <a href="teams.html" class="mobile-link"><i class="fas fa-shield-halved"></i>Teams</a>
                 <div class="mobile-sub-label">More Options</div>
                 <a href="stats.html" class="mobile-link"><i class="fas fa-chart-line"></i>Stats</a>
+                <a href="archive.html" class="mobile-link"><i class="fas fa-landmark"></i>Archive</a>
                 <a href="auction.html" class="mobile-link"><i class="fas fa-gavel"></i>Auction</a>
-                <a href="venues.html" class="mobile-link active"><i class="fas fa-location-dot"></i>Venues</a>
+                <a href="venues.html" class="mobile-link"><i class="fas fa-location-dot"></i>Venues</a>
                 <a href="rules.html" class="mobile-link"><i class="fas fa-scale-balanced"></i>Rules</a>
             </div>
         </div>
@@ -1503,87 +1507,12 @@ body { overflow-x: hidden; }
     <section class="page-hero">
         <div class="container page-hero-inner">
             <div class="page-kicker">Season 02 · BBL 2026-27</div>
-            <h1 class="page-title">The <span class="gold-text">Venues</span></h1>
-            <p class="page-sub">The Australian grounds that will host the battles of the VPL Season 02 franchises.</p>
+            <h1 class="page-title">VPL <span class="gold-text">Venues</span></h1>
+            <p class="page-sub">The five home grounds of Season 02, with live ground stats.</p>
         </div>
     </section>
 
-    <!-- ================= VENUE CARDS ================= -->
-    <section class="section" style="padding-top:20px;">
-        <div class="container">
-            <!--
-                ✏️  HOW TO EDIT VENUES LATER:
-                Update each card with the confirmed VPL Season 02 venues,
-                capacities and the home franchise. The list below is a
-                tentative preview based on the regular BBL grounds.
-            -->
-            <div class="venue-grid">
-                <div class="card venue-card reveal">
-                    <div class="venue-icon"><i class="fas fa-location-dot"></i></div>
-                    <h3>Adelaide Oval</h3>
-                    <div class="venue-city">Adelaide, South Australia</div>
-                    <div class="venue-meta"><span>Capacity</span><b style="color:var(--gold);">TBC</b></div>
-                    <div style="margin-top:10px;"><span class="badge badge-gray">Tentative · TBC</span></div>
-                </div>
-                <div class="card venue-card reveal">
-                    <div class="venue-icon"><i class="fas fa-location-dot"></i></div>
-                    <h3>The Gabba</h3>
-                    <div class="venue-city">Brisbane, Queensland</div>
-                    <div class="venue-meta"><span>Capacity</span><b style="color:var(--gold);">TBC</b></div>
-                    <div style="margin-top:10px;"><span class="badge badge-gray">Tentative · TBC</span></div>
-                </div>
-                <div class="card venue-card reveal">
-                    <div class="venue-icon"><i class="fas fa-location-dot"></i></div>
-                    <h3>Marvel Stadium</h3>
-                    <div class="venue-city">Melbourne, Victoria</div>
-                    <div class="venue-meta"><span>Capacity</span><b style="color:var(--gold);">TBC</b></div>
-                    <div style="margin-top:10px;"><span class="badge badge-gray">Tentative · TBC</span></div>
-                </div>
-                <div class="card venue-card reveal">
-                    <div class="venue-icon"><i class="fas fa-location-dot"></i></div>
-                    <h3>Melbourne Cricket Ground</h3>
-                    <div class="venue-city">Melbourne, Victoria</div>
-                    <div class="venue-meta"><span>Capacity</span><b style="color:var(--gold);">TBC</b></div>
-                    <div style="margin-top:10px;"><span class="badge badge-gray">Tentative · TBC</span></div>
-                </div>
-                <div class="card venue-card reveal">
-                    <div class="venue-icon"><i class="fas fa-location-dot"></i></div>
-                    <h3>Sydney Cricket Ground</h3>
-                    <div class="venue-city">Sydney, New South Wales</div>
-                    <div class="venue-meta"><span>Capacity</span><b style="color:var(--gold);">TBC</b></div>
-                    <div style="margin-top:10px;"><span class="badge badge-gray">Tentative · TBC</span></div>
-                </div>
-                <div class="card venue-card reveal">
-                    <div class="venue-icon"><i class="fas fa-location-dot"></i></div>
-                    <h3>Optus Stadium</h3>
-                    <div class="venue-city">Perth, Western Australia</div>
-                    <div class="venue-meta"><span>Capacity</span><b style="color:var(--gold);">TBC</b></div>
-                    <div style="margin-top:10px;"><span class="badge badge-gray">Tentative · TBC</span></div>
-                </div>
-                <div class="card venue-card reveal">
-                    <div class="venue-icon"><i class="fas fa-location-dot"></i></div>
-                    <h3>Bellerive Oval</h3>
-                    <div class="venue-city">Hobart, Tasmania</div>
-                    <div class="venue-meta"><span>Capacity</span><b style="color:var(--gold);">TBC</b></div>
-                    <div style="margin-top:10px;"><span class="badge badge-gray">Tentative · TBC</span></div>
-                </div>
-                <div class="card venue-card reveal">
-                    <div class="venue-icon"><i class="fas fa-location-dot"></i></div>
-                    <h3>Manuka Oval</h3>
-                    <div class="venue-city">Canberra, Australian Capital Territory</div>
-                    <div class="venue-meta"><span>Capacity</span><b style="color:var(--gold);">TBC</b></div>
-                    <div style="margin-top:10px;"><span class="badge badge-gray">Tentative · TBC</span></div>
-                </div>
-            </div>
-
-            <div class="empty-state reveal" style="margin-top:34px;padding:48px 24px;">
-                <div class="empty-icon"><i class="fas fa-map-location-dot"></i></div>
-                <h3>Venues are being finalised</h3>
-                <p>Franchise home cities were submitted during registration. The final venue list, with capacities and match assignments, will be confirmed with the official BBL 2026-27 schedule.</p>
-                <div class="badge badge-gold"><i class="fas fa-spinner"></i>Awaiting confirmation</div>
-            </div>
-        </div>
-    </section>
+    <section class="section" style="padding-top:20px;"><div class="container" id="vpl-venues"></div></section>
 
     <!-- ================= FOOTER ================= -->
     <footer class="site-footer">
