@@ -188,7 +188,7 @@ var VPL_SQUADS = {
     }
 };
 
-window.VPL = { CFG:VPL_SETTINGS, R:VPL_RESULTS, TEAMS:VPL_TEAMS, ROUNDS:VPL_ROUNDS, FIX:VPL_FIX, SQUADS:VPL_SQUADS };
+window.VPL = { VERSION:7, CFG:VPL_SETTINGS, R:VPL_RESULTS, TEAMS:VPL_TEAMS, ROUNDS:VPL_ROUNDS, FIX:VPL_FIX, SQUADS:VPL_SQUADS };
 
 /* 5) ARCHIVE - past seasons + owners. Season 02 is added automatically. Add a new season here next year. */
 window.VPL.ARCHIVE = {
