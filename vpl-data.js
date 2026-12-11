@@ -129,7 +129,7 @@ var VPL_SQUADS = {
         ]
     },
     srh: {
-        captain: '',
+        captain: 'Nathan McSweeney',
         batters: [
             { name: 'Josh Brown', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/11132-bbl.png', foreign: false, price: 5 },
             { name: 'Finn Allen', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/3149-bbl.png', foreign: true, price: 5 },
@@ -276,8 +276,8 @@ CLUBS: {
     NONE: { name: 'Not in a BBL 2026-27 squad', color: '#94a3b8' }
 },
 PLAYERS: {
-    ADS: ['Matt Short', 'Alex Carey', 'Mark Chapman', 'Jason Sangha', 'Liam Scott', 'Ben Stokes', 'Lloyd Pope', 'Henry Thornton', 'Jerrssis Wadia', 'Haris Rauf'],
-    BRH: ['Usman Khawaja', 'Marnus Labuschagne', 'Tim Robinson', 'Xavier Bartlett', 'Jimmy Peirson', 'Matthew Renshaw', 'Bevon Jacobs', 'Matt Kuhnemann', 'Jack Wildermuth', 'Nathan McSweeney', 'Michael Neser', 'Callum Vidler', 'Max Bryant', 'Spencer Johnson', 'Tom Curran'],
+    ADS: ['Matt Short', 'Alex Carey', 'Mark Chapman', 'Jason Sangha', 'Liam Scott', 'Ben Stokes', 'Lloyd Pope', 'Henry Thornton', 'Jerrssis Wadia', 'Haris Rauf', 'Nathan McAndrew'],
+    BRH: ['Usman Khawaja', 'Marnus Labuschagne', 'Tim Robinson', 'Xavier Bartlett', 'Jimmy Peirson', 'Matthew Renshaw', 'Bevon Jacobs', 'Matt Kuhnemann', 'Jack Wildermuth', 'Nathan McSweeney', 'Callum Vidler', 'Max Bryant', 'Spencer Johnson', 'Tom Curran'],
     HBH: ['Adam Zampa', 'Tim David', 'Ben McDermott', 'Mitch Owen', 'Billy Stanlake', 'Shai Hope', 'Nathan Ellis', 'Riley Meredith', 'Beau Webster', 'Nikhil Chaudhary'],
     MLR: ['Jason Behrendorff', 'Michael Archer', 'Tom Rogers', 'Jonny Bairstow', 'Mustafizur Rahman', 'Josh Brown', 'Jake Fraser-McGurk', 'Ben Manenti', 'Ollie Peake', 'Michael Bracewell', 'Will Sutherland'],
     MLS: ['Glenn Maxwell', 'Peter Siddle', 'Craig Overton', 'Jamie Overton', 'Marcus Stoinis', 'Todd Murphy', 'Sam Harper', 'Finn Allen', 'Mitch Swepson', 'Hilton Cartwright'],
