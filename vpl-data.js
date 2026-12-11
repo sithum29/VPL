@@ -290,3 +290,14 @@ NOTES: {
     'Jason Behrendorff': 'OUT - INJURY'
 }
 };
+
+/* 7) VENUES - the 5 home grounds (one per franchise). Fill in what you know; empty fields are simply hidden.
+   name = stadium name, city, capacity, pitch (e.g. 'Flat, good for batting'), boundary (e.g. '65m'), note = any line of text.
+   Matches hosted, home record, average and highest scores are calculated automatically from the results. */
+window.VPL.VENUES = {
+  js:  { img:'JSstadium2.png',  name:'', city:'Jaffna',   capacity:'', pitch:'', boundary:'', note:'' },
+  hs:  { img:'HSstadium2.png',  name:'', city:'Hobart',   capacity:'', pitch:'', boundary:'', note:'' },
+  rcb: { img:'RCBstadium2.png', name:'', city:'Brisbane', capacity:'', pitch:'', boundary:'', note:'' },
+  srh: { img:'SRHstadium2.png', name:'', city:'Hobart',   capacity:'', pitch:'', boundary:'', note:'' },
+  aba: { img:'ABAstadium2.png', name:'', city:'',         capacity:'', pitch:'', boundary:'', note:'' }
+};
