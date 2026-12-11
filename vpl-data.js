@@ -27,6 +27,7 @@ var VPL_SETTINGS = {
   captainHistory: {
     // js: [[1,'David Warner'],[12,'Steve Smith']],
   },
+  auction: { purse: 100, unit: 'Cr' },   // purse = budget per team (0 hides 'Purse left'); unit = label shown after prices
   announce: [ 'Welcome to VPL Season 02 - BBL 2026-27!' ],   // shown in the bottom bar
   injuries: {                     // 'Player Name': 'Injured' | 'Doubtful' | 'National Duty' | 'Rested'
     // 'Steve Smith': 'Doubtful',
