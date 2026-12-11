@@ -136,5 +136,26 @@ function auction() {
   el.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-k]'); if (b) { cur = b.getAttribute('data-k'); sq(); } }); sq();
 }
 
-[shareButtons, pwa, compare, archive, auction].forEach(function (f) { try { f(); } catch (e) { console.error('VPL extras', f.name, e); } });
+/* ---------- 6) venues page ---------- */
+function venues() {
+  var el = $('#vpl-venues'), VN = V.VENUES; if (!el || !VN) return;
+  var LG = V.FIX.map(function (f) { return [f, t.calc(f[0], [f[1], f[2]])]; }), dn = LG.filter(function (x) { return x[1] && x[1].done; });
+  var lt = dn.reduce(function (s, x) { return s + x[1].hs + x[1].as; }, 0), la = dn.length ? lt / (dn.length * 2) : 0;
+  function row(l, v) { return v ? '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07)"><span style="color:#94a3b8">' + l + '</span><b>' + esc(v) + '</b></div>' : ''; }
+  el.innerHTML = '<div class="vpl-grid" style="grid-template-columns:repeat(auto-fit,minmax(310px,1fr));margin-top:0">' + Object.keys(VN).map(function (k) {
+    var v = VN[k], tm = T[k], mine = LG.filter(function (x) { return x[0][1] == k; }), pl = mine.filter(function (x) { return x[1] && x[1].done; });
+    var w = pl.filter(function (x) { return x[1].w == k; }).length, tie = pl.filter(function (x) { return x[1].tie; }).length, sc = [];
+    pl.forEach(function (x) { sc.push(x[1].hs, x[1].as); });
+    var avg = sc.length ? sc.reduce(function (a, b) { return a + b; }, 0) / sc.length : 0, ty = !pl.length ? '' : avg > la * 1.1 ? 'High-scoring' : avg < la * .9 ? 'Low-scoring' : 'Balanced';
+    var up = mine.filter(function (x) { return !(x[1] && x[1].done); }).slice(0, 4);
+    return '<div class="vpl-pc" style="text-align:left;padding:0;overflow:hidden"><div style="height:170px;background:#06210f"><img src="' + esc(v.img) + '" alt="" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display=\'none\'"></div><div style="padding:16px">' +
+      '<div style="font:800 1.1rem Orbitron,sans-serif;color:#ffd700">' + esc(v.name || tm.name + ' Home Ground') + '</div><div style="color:#67e8f9;margin:2px 0 10px">' + esc(v.city ? v.city + ' \u00b7 ' : '') + 'Home of ' + esc(tm.name) + '</div>' +
+      row('Capacity', v.capacity) + row('Pitch', v.pitch) + row('Boundary', v.boundary) + row('Pitch behaviour (so far)', ty) +
+      row('Matches hosted', pl.length + ' of ' + mine.length) + row('Home record (W-L-T)', pl.length ? w + '-' + (pl.length - w - tie) + '-' + tie : '') + row('Avg team score', sc.length ? avg.toFixed(1) : '') + row('Highest team score', sc.length ? String(Math.max.apply(null, sc)) : '') +
+      (v.note ? '<p style="color:#94a3b8;margin:10px 0 0">' + esc(v.note) + '</p>' : '') +
+      (up.length ? '<div style="margin-top:12px;color:#94a3b8;font-size:.8rem">NEXT HERE</div>' + up.map(function (x) { return '<div><a href="m' + x[0][0] + 's2.html" style="color:#ffd700;text-decoration:none">M' + x[0][0] + '</a> ' + nm(k) + ' vs ' + nm(x[0][2]) + ' <small style="color:#94a3b8">Round ' + x[0][3] + '</small></div>'; }).join('') : '') + '</div></div>';
+  }).join('') + '</div>';
+}
+
+[shareButtons, pwa, compare, archive, auction, venues].forEach(function (f) { try { f(); } catch (e) { console.error('VPL extras', f.name, e); } });
 })();
