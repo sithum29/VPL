@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#03150b">
-    <title>Auction | VPL Season 02</title>
-    <meta name="description" content="VPL Season 02 auction — BBL 2026-27 players divided into five franchises. Auction details coming soon.">
+    <title>Auction Results | VPL Season 02</title>
+    <meta name="description" content="VPL Season 02 auction results - prices, top buys and team spending.">
 
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -1449,8 +1449,10 @@ body { overflow-x: hidden; }
 }
 
 </style>
+<script src="vpl-data.js"></script>
+<script src="vpl-engine.js"></script>
 </head>
-<body data-page="auction">
+<body data-page="points">
 
     <!-- ================= HEADER ================= -->
     <header class="glass-header">
@@ -1475,6 +1477,7 @@ body { overflow-x: hidden; }
                         <button class="nav-more-btn" type="button"><i class="fas fa-ellipsis-vertical"></i>MORE <i class="fas fa-chevron-down"></i></button>
                         <div class="dropdown-menu">
                             <a href="stats.html" class="dropdown-item"><i class="fas fa-chart-line"></i>Stats</a>
+                <a href="archive.html" class="dropdown-item"><i class="fas fa-landmark"></i>Archive</a>
                             <a href="auction.html" class="dropdown-item"><i class="fas fa-gavel"></i>Auction</a>
                             <a href="venues.html" class="dropdown-item"><i class="fas fa-location-dot"></i>Venues</a>
                             <a href="rules.html" class="dropdown-item"><i class="fas fa-scale-balanced"></i>Rules</a>
@@ -1492,7 +1495,8 @@ body { overflow-x: hidden; }
                 <a href="teams.html" class="mobile-link"><i class="fas fa-shield-halved"></i>Teams</a>
                 <div class="mobile-sub-label">More Options</div>
                 <a href="stats.html" class="mobile-link"><i class="fas fa-chart-line"></i>Stats</a>
-                <a href="auction.html" class="mobile-link active"><i class="fas fa-gavel"></i>Auction</a>
+                <a href="archive.html" class="mobile-link"><i class="fas fa-landmark"></i>Archive</a>
+                <a href="auction.html" class="mobile-link"><i class="fas fa-gavel"></i>Auction</a>
                 <a href="venues.html" class="mobile-link"><i class="fas fa-location-dot"></i>Venues</a>
                 <a href="rules.html" class="mobile-link"><i class="fas fa-scale-balanced"></i>Rules</a>
             </div>
@@ -1503,42 +1507,12 @@ body { overflow-x: hidden; }
     <section class="page-hero">
         <div class="container page-hero-inner">
             <div class="page-kicker">Season 02 · BBL 2026-27</div>
-            <h1 class="page-title">The <span class="gold-text">Auction</span></h1>
-            <p class="page-sub">The moment every franchise owner waits for — dividing the stars of the Big Bash League 2026-27 into five squads.</p>
+            <h1 class="page-title">Auction <span class="gold-text">Results</span></h1>
+            <p class="page-sub">Every sale, every squad: who bought whom, and for how much.</p>
         </div>
     </section>
 
-    <!-- ================= AUCTION PLACEHOLDER ================= -->
-    <section class="section" style="padding-top:20px;">
-        <div class="container">
-            <!--
-                ✏️  HOW TO ADD AUCTION DETAILS LATER:
-                Replace the values in the chips below with the confirmed auction
-                date, time, venue/link, purse and draft order once finalised.
-            -->
-            <div class="card reveal" style="text-align:center;padding:60px 28px;">
-                <div class="card-icon" style="width:88px;height:88px;font-size:2.2rem;margin:0 auto 24px;border-radius:24px;"><i class="fas fa-gavel"></i></div>
-                <span class="badge badge-gold"><i class="fas fa-hourglass-half"></i>Coming Soon</span>
-                <h2 style="font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(1.5rem,4vw,2.2rem);color:#fff;margin-top:18px;letter-spacing:.04em;text-transform:uppercase;">Season 02 Auction — Date TBA</h2>
-                <p style="color:var(--muted);max-width:560px;margin:16px auto 0;font-size:.96rem;">
-                    The real players of the Big Bash League 2026-27 will be divided among the five franchises at the Season 02 auction.
-                    The exact date, auction purse and player list will be announced here soon.
-                </p>
-                <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px;">
-                    <span class="badge badge-cyan"><i class="fas fa-users"></i>5 Franchises</span>
-                    <span class="badge badge-cyan"><i class="fas fa-database"></i>BBL 2026-27 Player Pool</span>
-                    <span class="badge badge-cyan"><i class="fas fa-scale-balanced"></i>cricketxi Scoring</span>
-                </div>
-            </div>
-
-            <div class="empty-state reveal" style="margin-top:30px;padding:48px 24px;">
-                <div class="empty-icon"><i class="fas fa-calendar-xmark"></i></div>
-                <h3>Auction details are not finalised yet</h3>
-                <p>Once the auction date and format are confirmed by the commissioner, the full player list, auction order and budget rules will be published right here.</p>
-                <div class="badge badge-gold"><i class="fas fa-bell"></i>Stay tuned</div>
-            </div>
-        </div>
-    </section>
+    <section class="section" style="padding-top:20px;"><div class="container" id="vpl-auction"></div></section>
 
     <!-- ================= FOOTER ================= -->
     <footer class="site-footer">
