@@ -2967,6 +2967,8 @@ if (window.VPL && VPL.apply) VPL.apply(MATCH_DATA);   /* pulls results from vpl-
             var arr = [];
             if (roleKey === 'any') {
                 ['batters', 'wk', 'allrounders', 'bowlers'].forEach(function (r) { arr = arr.concat(squad[r] || []); });
+            } else if (roleKey === 'batters') {
+                arr = [].concat(squad.batters || [], squad.wk || []);
             } else {
                 arr = (squad[roleKey] || []).slice();
             }
