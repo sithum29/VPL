@@ -104,5 +104,37 @@ function archive() {
   show();
 }
 
-[shareButtons, pwa, compare, archive].forEach(function (f) { try { f(); } catch (e) { console.error('VPL extras', f.name, e); } });
+/* ---------- 5) auction results page ---------- */
+function auction() {
+  var el = $('#vpl-auction'); if (!el) return;
+  var C = V.CFG.auction || {}, U = C.unit ? ' ' + C.unit : '', RL = { batters: 'Batter', bowlers: 'Bowler', wk: 'Wicketkeeper', allrounders: 'All-rounder' };
+  var all = [], tm = {};
+  Object.keys(V.SQUADS).forEach(function (k) {
+    var s = V.SQUADS[k]; tm[k] = { k: k, n: 0, sp: 0, mx: null, fo: 0 };
+    Object.keys(s).forEach(function (g) { if (!Array.isArray(s[g])) return; s[g].forEach(function (p) {
+      var o = { name: p.name, team: k, role: RL[g] || g, fo: !!p.foreign, price: p.price || 0 }; all.push(o);
+      var a = tm[k]; a.n++; a.sp += o.price; if (o.fo) a.fo++; if (!a.mx || o.price > a.mx.price) a.mx = o; }); });
+  });
+  var sorted = all.slice().sort(function (a, b) { return b.price - a.price; }), tot = all.reduce(function (s, p) { return s + p.price; }, 0);
+  function f(n) { return (Math.round(n * 100) / 100) + U; }
+  function pl(p) { return '<a href="#" data-p="' + esc(p.name) + '" style="color:inherit">' + esc(p.name) + '</a>'; }
+  function cardx(l, v, s) { return '<div class="vpl-pc"><small>' + l + '</small><div style="font:800 1.3rem Orbitron,sans-serif;color:#ffd700;margin:6px 0">' + v + '</div><small>' + s + '</small></div>'; }
+  var h = '<div class="vpl-grid" style="margin-top:0">' + cardx('Players sold', all.length, Object.keys(tm).length + ' franchises') + cardx('Total spent', f(tot), 'avg ' + f(tot / all.length) + ' per player') + cardx('Most expensive', f(sorted[0].price), esc(sorted[0].name) + ' (' + nm(sorted[0].team) + ')') + cardx('Overseas signings', all.filter(function (p) { return p.fo; }).length, 'of ' + all.length + ' players') + '</div>';
+  h += '<div class="vpl-sec"><h3>Top 10 buys</h3><div class="table-wrap"><table class="points-table"><thead><tr><th>#</th><th>Player</th><th>Team</th><th>Role</th><th>Price</th></tr></thead><tbody>' + sorted.slice(0, 10).map(function (p, i) { return '<tr><td class="pos">' + (i + 1) + '</td><td class="team-cell">' + pl(p) + (p.fo ? ' <small style="color:#ffd700">OVERSEAS</small>' : '') + '</td><td>' + nm(p.team) + '</td><td>' + p.role + '</td><td class="pts">' + f(p.price) + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
+  var tl = Object.keys(tm).map(function (k) { return tm[k]; }).sort(function (a, b) { return b.sp - a.sp; }), mxs = tl[0].sp || 1;
+  h += '<div class="vpl-sec"><h3>Team spending</h3><div class="table-wrap"><table class="points-table"><thead><tr><th>Team</th><th>Players</th><th>Spent</th>' + (C.purse ? '<th>Purse left</th>' : '') + '<th>Avg</th><th>Top buy</th><th>Overseas</th><th style="min-width:120px"></th></tr></thead><tbody>' + tl.map(function (a) {
+    return '<tr><td class="team-cell"><span class="team-avatar">' + nm(a.k) + '</span>' + esc(T[a.k].name) + '</td><td>' + a.n + '</td><td class="pts">' + f(a.sp) + '</td>' + (C.purse ? '<td>' + f(C.purse - a.sp) + '</td>' : '') + '<td>' + f(a.sp / a.n) + '</td><td>' + (a.mx ? pl(a.mx) + ' (' + f(a.mx.price) + ')' : '-') + '</td><td>' + a.fo + '</td><td><div style="height:8px;border-radius:4px;background:linear-gradient(90deg,#ffd700,#4ade80);width:' + Math.round(a.sp / mxs * 100) + '%"></div></td></tr>'; }).join('') + '</tbody></table></div></div>';
+  var br = [['20+', 20, 1e9], ['10 - 20', 10, 20], ['5 - 10', 5, 10], ['2 - 5', 2, 5], ['Under 2', 0, 2]], bm = 1;
+  br = br.map(function (b) { var n = all.filter(function (p) { return p.price >= b[1] && p.price < b[2]; }).length; bm = Math.max(bm, n); return [b[0], n]; });
+  h += '<div class="vpl-sec"><h3>Price brackets</h3>' + br.map(function (b) { return '<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><span style="width:80px;color:#94a3b8">' + b[0] + U + '</span><div style="height:14px;border-radius:7px;background:#ffd700;width:' + Math.max(2, Math.round(b[1] / bm * 70)) + '%"></div><b>' + b[1] + '</b></div>'; }).join('') + '</div>';
+  h += '<div class="vpl-sec"><h3>Squads by price</h3><div id="vpl-at" style="margin-bottom:12px"></div><div id="vpl-ad"></div></div>';
+  el.innerHTML = h; var cur = tl[0].k;
+  function sq() {
+    $('#vpl-at').innerHTML = Object.keys(T).map(function (k) { return '<button class="vpl-btn' + (k == cur ? ' on' : '') + '" data-k="' + k + '">' + nm(k) + '</button>'; }).join('');
+    $('#vpl-ad').innerHTML = '<div class="table-wrap"><table class="points-table"><thead><tr><th>#</th><th>Player</th><th>Role</th><th>Overseas</th><th>Price</th></tr></thead><tbody>' + all.filter(function (p) { return p.team == cur; }).sort(function (a, b) { return b.price - a.price; }).map(function (p, i) { return '<tr><td class="pos">' + (i + 1) + '</td><td class="team-cell">' + pl(p) + '</td><td>' + p.role + '</td><td>' + (p.fo ? 'Yes' : '') + '</td><td class="pts">' + f(p.price) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+  }
+  el.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-k]'); if (b) { cur = b.getAttribute('data-k'); sq(); } }); sq();
+}
+
+[shareButtons, pwa, compare, archive, auction].forEach(function (f) { try { f(); } catch (e) { console.error('VPL extras', f.name, e); } });
 })();
