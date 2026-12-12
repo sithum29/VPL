@@ -282,7 +282,7 @@ PLAYERS: {
     MLR: ['Michael Archer', 'Tom Rogers', 'Jonny Bairstow', 'Mustafizur Rahman', 'Josh Brown', 'Jake Fraser-McGurk', 'Ben Manenti', 'Michael Bracewell', 'Will Sutherland', 'Chris Lynn'],
     MLS: ['Glenn Maxwell', 'Peter Siddle', 'Craig Overton', 'Jamie Overton', 'Marcus Stoinis', 'Todd Murphy', 'Sam Harper', 'Finn Allen', 'Mitch Swepson', 'Hilton Cartwright'],
     PRS: ['Zak Crawley', 'Cooper Connolly', 'Lance Morris', 'Joel Curtis', 'Mitch Marsh', 'Mahli Beardman', 'Aneurin Donald', 'Aaron Hardie', 'Ashton Agar', 'Will Malajczuk', 'Ashton Turner', 'Jhye Richardson'],
-    SYS: ['Ollie Davies', 'Josh Philippe', 'Jake Scott', 'Chris Jordan', 'Sean Abbott', 'Ben Dwarshuis', 'Hayden Kerr', 'Joel Davies', 'Jack Edwards', 'Tim Seifert', 'Fergus ONeill' 'Lachlan Shaw'],
+    SYS: ['Ollie Davies', 'Josh Philippe', 'Jake Scott', 'Chris Jordan', 'Sean Abbott', 'Ben Dwarshuis', 'Hayden Kerr', 'Joel Davies', 'Jack Edwards', 'Tim Seifert', 'Fergus ONeill', 'Lachlan Shaw'],
     SYT: ['David Warner', 'Sam Konstas', 'Tanveer Sangha', 'Sam Billings', 'Chris Green', 'Will Salzmann', 'Nic Maddinson', 'Daniel Sams', 'Cameron Bancroft', 'Lockie Ferguson', 'Trent Boult'],
 },
 NOTES: {
