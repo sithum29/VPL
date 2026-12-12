@@ -14,7 +14,15 @@
         a:{ 'Heinrich Klaasen':[35,0,10] } },
 */
 var VPL_RESULTS = {
-
+   1: { s:'Live',
+        h:{ 'Zak Crawley':[0,0,0,'1(3)',1,0], 'Jonny Bairstow':[26,0,0,'19(17)',19,0], 'Cooper Connolly':[10,63,0,'1/19',7,1] },
+        a:{ 'Aneurin Donald':[-20,0,0,'0(1)',0,0], 'Aaron Hardie':[65,-24,0,'33(23)',33,0], 'Ashton Agar':[8,52,0,'2/29',7,2], 'Ben Manenti':[24,-1,15,'15(12)',15,0] } },
+   2: { s:'Live',
+        h:{ 'Michael Bracewell':[144,-3,0,'63(39)',63,0] },
+        a:{ 'Lance Morris':[0,87,0,'2/24',0,2] } },
+   3: { s:'Live',
+        h:{ 'Mitch Marsh':[38,0,0,'15(6)',15,0] },
+        a:{ 'Zak Crawley':[0,0,0,'1(3)',1,0], 'Jonny Bairstow':[26,0,0,'19(17)',19,0], 'Cooper Connolly':[10,63,0,'1/19',7,1], 'Tom Rogers':[1,71,0,'2/26',1,2] } },
 };
 
 /* 2) SETTINGS */
