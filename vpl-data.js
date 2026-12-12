@@ -45,7 +45,7 @@ var VPL_SQUADS = {
         captain: 'David Warner',
         batters: [
             { name: 'David Warner', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1189-bbl.png', foreign: false, price: 5 },
-            { name: 'Steve Smith', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1075-bbl.png', foreign: false, price: 5 },
+            { name: 'Ollie Davies', img: '', foreign: false, price: 0.5 },
             { name: 'Sam Konstas', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/13931-bbl.png', foreign: false, price: 2 },
             { name: 'Zak Crawley', img: '', foreign: true, price: 0.85 },
             { name: 'Jason Sangha', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/799-bbl.png', foreign: false, price: 0.2 },
@@ -165,7 +165,6 @@ var VPL_SQUADS = {
             { name: 'Ashton Turner', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1032-bbl.png', foreign: false, price: 1 },
             { name: 'Cameron Bancroft', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/783-bbl.png', foreign: false, price: 1 },
             { name: 'Max Bryant', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/925-bbl.png', foreign: false, price: 0.75 },
-            { name: 'Ollie Peake', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/14838-bbl.png', foreign: false, price: 0.5 },
         ],
         bowlers: [
             { name: 'Nathan Ellis', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/3531-bbl.png', foreign: false, price: 12.1 },
@@ -177,6 +176,7 @@ var VPL_SQUADS = {
         ],
         wk: [
             { name: 'Alex Carey', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/291-bbl.png', foreign: false, price: 5 },
+            { name: 'Lachlan Shaw', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/9725-bbl.png', foreign: false, price: 0.5 },
         ],
         allrounders: [
             { name: 'Beau Webster', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1097-bbl.png', foreign: false, price: 5.9 },
@@ -279,10 +279,10 @@ PLAYERS: {
     ADS: ['Matt Short', 'Alex Carey', 'Mark Chapman', 'Jason Sangha', 'Liam Scott', 'Ben Stokes', 'Lloyd Pope', 'Henry Thornton', 'Jerrssis Wadia', 'Haris Rauf', 'Nathan McAndrew'],
     BRH: ['Usman Khawaja', 'Marnus Labuschagne', 'Tim Robinson', 'Xavier Bartlett', 'Jimmy Peirson', 'Matthew Renshaw', 'Bevon Jacobs', 'Matt Kuhnemann', 'Jack Wildermuth', 'Nathan McSweeney', 'Callum Vidler', 'Max Bryant', 'Spencer Johnson', 'Tom Curran'],
     HBH: ['Adam Zampa', 'Tim David', 'Ben McDermott', 'Mitch Owen', 'Billy Stanlake', 'Shai Hope', 'Nathan Ellis', 'Riley Meredith', 'Beau Webster', 'Nikhil Chaudhary'],
-    MLR: ['Michael Archer', 'Tom Rogers', 'Jonny Bairstow', 'Mustafizur Rahman', 'Josh Brown', 'Jake Fraser-McGurk', 'Ben Manenti', 'Ollie Peake', 'Michael Bracewell', 'Will Sutherland', 'Chris Lynn'],
+    MLR: ['Michael Archer', 'Tom Rogers', 'Jonny Bairstow', 'Mustafizur Rahman', 'Josh Brown', 'Jake Fraser-McGurk', 'Ben Manenti', 'Michael Bracewell', 'Will Sutherland', 'Chris Lynn'],
     MLS: ['Glenn Maxwell', 'Peter Siddle', 'Craig Overton', 'Jamie Overton', 'Marcus Stoinis', 'Todd Murphy', 'Sam Harper', 'Finn Allen', 'Mitch Swepson', 'Hilton Cartwright'],
     PRS: ['Zak Crawley', 'Cooper Connolly', 'Lance Morris', 'Joel Curtis', 'Mitch Marsh', 'Mahli Beardman', 'Aneurin Donald', 'Aaron Hardie', 'Ashton Agar', 'Will Malajczuk', 'Ashton Turner', 'Jhye Richardson'],
-    SYS: ['Steve Smith', 'Josh Philippe', 'Jake Scott', 'Chris Jordan', 'Sean Abbott', 'Ben Dwarshuis', 'Hayden Kerr', 'Joel Davies', 'Jack Edwards', 'Tim Seifert', 'Fergus ONeill'],
+    SYS: ['Ollie Davies', 'Josh Philippe', 'Jake Scott', 'Chris Jordan', 'Sean Abbott', 'Ben Dwarshuis', 'Hayden Kerr', 'Joel Davies', 'Jack Edwards', 'Tim Seifert', 'Fergus ONeill' 'Lachlan Shaw'],
     SYT: ['David Warner', 'Sam Konstas', 'Tanveer Sangha', 'Sam Billings', 'Chris Green', 'Will Salzmann', 'Nic Maddinson', 'Daniel Sams', 'Cameron Bancroft', 'Lockie Ferguson', 'Trent Boult'],
 },
 NOTES: {
