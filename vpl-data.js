@@ -15,14 +15,14 @@
 */
 var VPL_RESULTS = {
    1: { s:'Live',
-        h:{ 'Zak Crawley':[0,0,0,'1(3)',1,0], 'Jonny Bairstow':[26,0,0,'19(17)',19,0], 'Cooper Connolly':[10,63,0,'1/19',7,1] },
-        a:{ 'Aneurin Donald':[-20,0,0,'0(1)',0,0], 'Aaron Hardie':[65,-24,0,'33(23)',33,0], 'Ashton Agar':[8,52,0,'2/29',7,2], 'Ben Manenti':[24,-1,15,'15(12)',15,0], 'Tim Seifert':[11,0,0,'8(9)',8,0], 'Nathan McSweeney':[6,0,0,'7(10)',7,0], 'Callum Vidler':[9,15,0,'1/42',6,1] } },
+        h:{ 'Zak Crawley':[0,0,0,'1(3)',1,0], 'Jonny Bairstow':[26,0,0,'19(17)',19,0], 'Cooper Connolly':[10,63,0,'1/19',7,1], 'David Warner':[181,0,0,'76(46)',76,0], 'Jason Sangha':[0,0,0,'',0,0], 'Ben Stokes':[60,-9,15,'34(26)',34,0], 'Chris Green':[44,20,0,'19(9)',19,0], 'Tanveer Sangha':[0,8,0,'1/45',0,1], 'Lloyd Pope':[0,23,0,'1/28',0,1], 'Henry Thornton':[0,-15,0,'0/17',0,0] },
+        a:{ 'Aneurin Donald':[-20,0,0,'0(1)',0,0], 'Aaron Hardie':[65,-24,0,'33(23)',33,0], 'Ashton Agar':[8,52,0,'2/29',7,2], 'Ben Manenti':[24,-1,15,'15(12)',15,0], 'Tim Seifert':[11,0,0,'8(9)',8,0], 'Nathan McSweeney':[6,0,0,'7(10)',7,0], 'Callum Vidler':[9,15,0,'1/42',6,1], 'Daniel Sams':[13,3,0,'6(3)',6,1] } },
    2: { s:'Live',
-        h:{ 'Michael Bracewell':[144,-3,0,'63(39)',63,0], 'Max Bryant':[47,0,0,'20(10)',20,0], 'Will Sutherland':[81,0,30,'40(27)',40,0], 'Spencer Johnson':[10,3,0,'5(3)',5,1] },
-        a:{ 'Lance Morris':[0,87,0,'2/24',0,2], 'Marnus Labuschagne':[59,-7,15,'25(14)',25,0], 'Usman Khawaja':[37,0,0,'17(9)',17,0], 'Josh Philippe':[229,0,15,'94(50)',94,0] } },
+        h:{ 'Michael Bracewell':[144,-3,0,'63(39)',63,0], 'Max Bryant':[47,0,0,'20(10)',20,0], 'Will Sutherland':[81,0,30,'40(27)',40,0], 'Spencer Johnson':[10,3,0,'5(3)',5,1], 'Matt Short':[206,20,15,'78(40)',78,1], 'Cameron Bancroft':[132,0,0,'54(29)',54,0], 'Lachlan Shaw':[27,0,0,'15(10)',15,0], 'Trent Boult':[1,15,0,'1/43',1,1] },
+        a:{ 'Lance Morris':[0,87,0,'2/24',0,2], 'Marnus Labuschagne':[59,-7,15,'25(14)',25,0], 'Usman Khawaja':[37,0,0,'17(9)',17,0], 'Josh Philippe':[229,0,15,'94(50)',94,0], 'Jerrssis Wadia':[0,1,30,'0/18',0,0] } },
    3: { s:'Live',
-        h:{ 'Mitch Marsh':[38,0,0,'15(6)',15,0], 'Bevon Jacobs':[-1,0,0,'1(6)',1,0], 'Jack Edwards':[166,95,0,'55(18)',55,3], 'Joel Davies':[0,24,15,'0/8',0,0], 'Ben Dwarshuis':[8,64,0,'2/32',5,2], 'Sean Abbott':[0,-27,15,'0/35',0,0] },
-        a:{ 'Zak Crawley':[0,0,0,'1(3)',1,0], 'Jonny Bairstow':[26,0,0,'19(17)',19,0], 'Cooper Connolly':[10,63,0,'1/19',7,1], 'Tom Rogers':[1,71,0,'2/26',1,2] } },
+        h:{ 'Mitch Marsh':[38,0,0,'15(6)',15,0], 'Bevon Jacobs':[-1,0,0,'1(6)',1,0], 'Jack Edwards':[166,95,0,'55(18)',55,3], 'Joel Davies':[0,24,15,'0/8',0,0], 'Ben Dwarshuis':[8,64,0,'2/32',5,2], 'Sean Abbott':[0,-27,15,'0/35',0,0], 'Mark Chapman':[132,0,15,'49(17)',49,0], 'Liam Scott':[64,0,0,'35(27)',35,0], 'Haris Rauf':[0,186,0,'5/32',0,5] },
+        a:{ 'Zak Crawley':[0,0,0,'1(3)',1,0], 'Jonny Bairstow':[26,0,0,'19(17)',19,0], 'Cooper Connolly':[10,63,0,'1/19',7,1], 'Tom Rogers':[1,71,0,'2/26',1,2], 'David Warner':[181,0,0,'76(46)',76,0], 'Jason Sangha':[0,0,0,'',0,0], 'Ben Stokes':[60,-9,15,'34(26)',34,0], 'Chris Green':[44,20,0,'19(9)',19,0], 'Lloyd Pope':[0,23,0,'1/28',0,1], 'Henry Thornton':[0,-15,0,'0/17',0,0] } },
 };
 
 /* 2) SETTINGS */
