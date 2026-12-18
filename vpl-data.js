@@ -120,7 +120,6 @@ var VPL_SQUADS = {
             { name: 'Chris Jordan', img: '', foreign: true, price: 16.4 },
             { name: 'Sean Abbott', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/1003-bbl.png', foreign: false, price: 8 },
             { name: 'Ben Dwarshuis', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/770-bbl.png', foreign: false, price: 7.7 },
-            { name: 'Matt Kuhnemann', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/833-bbl.png', foreign: false, price: 2.4 },
             { name: 'Haris Rauf', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/3928-bbl.png', foreign: true, price: 1.4 },
             { name: 'Hayden Kerr', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/2388-bbl.png', foreign: false, price: 0.4 },
             { name: 'Todd Murphy', img: '', foreign: false, price: 0.35 },
@@ -128,6 +127,7 @@ var VPL_SQUADS = {
         wk: [
             { name: 'Ben McDermott', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/776-bbl.png', foreign: false, price: 6.7 },
             { name: 'Sam Harper', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/841-bbl.png', foreign: false, price: 5 },
+            { name: 'Harry Nielsen', img: '', foreign: false, price: 0.5 },
         ],
         allrounders: [
             { name: 'Joel Davies', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/2276-bbl.png', foreign: false, price: 6.4 },
@@ -284,8 +284,8 @@ CLUBS: {
     NONE: { name: 'Not in a BBL 2026-27 squad', color: '#94a3b8' }
 },
 PLAYERS: {
-    ADS: ['Matt Short', 'Alex Carey', 'Mark Chapman', 'Jason Sangha', 'Liam Scott', 'Ben Stokes', 'Lloyd Pope', 'Henry Thornton', 'Jerrssis Wadia', 'Haris Rauf', 'Nathan McAndrew'],
-    BRH: ['Usman Khawaja', 'Marnus Labuschagne', 'Tim Robinson', 'Xavier Bartlett', 'Jimmy Peirson', 'Matthew Renshaw', 'Bevon Jacobs', 'Matt Kuhnemann', 'Jack Wildermuth', 'Nathan McSweeney', 'Callum Vidler', 'Max Bryant', 'Spencer Johnson', 'Tom Curran', 'Gurinder Sandhu'],
+    ADS: ['Matt Short', 'Alex Carey', 'Mark Chapman', 'Jason Sangha', 'Liam Scott', 'Ben Stokes', 'Lloyd Pope', 'Henry Thornton', 'Jerrssis Wadia', 'Haris Rauf', 'Nathan McAndrew', 'Harry Nielsen'],
+    BRH: ['Usman Khawaja', 'Marnus Labuschagne', 'Tim Robinson', 'Xavier Bartlett', 'Jimmy Peirson', 'Matthew Renshaw', 'Bevon Jacobs', 'Jack Wildermuth', 'Nathan McSweeney', 'Callum Vidler', 'Max Bryant', 'Spencer Johnson', 'Tom Curran', 'Gurinder Sandhu'],
     HBH: ['Adam Zampa', 'Tim David', 'Ben McDermott', 'Mitch Owen', 'Billy Stanlake', 'Shai Hope', 'Nathan Ellis', 'Riley Meredith', 'Beau Webster', 'Nikhil Chaudhary'],
     MLR: ['Michael Archer', 'Tom Rogers', 'Jonny Bairstow', 'Mustafizur Rahman', 'Josh Brown', 'Jake Fraser-McGurk', 'Ben Manenti', 'Michael Bracewell', 'Will Sutherland', 'Chris Lynn'],
     MLS: ['Glenn Maxwell', 'Peter Siddle', 'Craig Overton', 'Jamie Overton', 'Marcus Stoinis', 'Todd Murphy', 'Sam Harper', 'Finn Allen', 'Hilton Cartwright'],
