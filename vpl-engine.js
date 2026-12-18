@@ -7,6 +7,8 @@ function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function fx(id) { for (var i = 0; i < F.length; i++) if (F[i][0] == id) return F[i]; }
 function nm(k) { return k && T[k] ? T[k].short : 'TBD'; }
+/* round team badge: logo image, falls back to the team code if the image is missing */
+V.av = function (k) { var l = T[k] && T[k].logo; return '<span class="team-avatar" style="padding:0;overflow:hidden;background:transparent">' + (l ? '<img src="' + l + '" alt="' + nm(k) + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block" onerror="this.parentNode.removeAttribute(\'style\');this.parentNode.textContent=\'' + nm(k) + '\'">' : nm(k)) + '</span>'; };
 function capOf(t, id) {
   var h = C.captainHistory && C.captainHistory[t], c = S[t] && S[t].captain;
   if (h && h.length && id != null) { c = h[0][1]; h.slice().sort(function (a, b) { return a[0] - b[0]; }).forEach(function (x) { if (x[0] <= id) c = x[1]; }); }
@@ -130,7 +132,7 @@ function renderPoints() {
   var t = table(), tot = F.length, e = $('.empty-state'); if (e) e.style.display = 'none';
   tb.innerHTML = '<thead><tr><th>Pos</th><th>Team</th><th>M</th><th>W</th><th>L</th><th>T</th><th>Pts</th><th>NRR</th><th>For</th><th>Ag</th><th>Form</th></tr></thead><tbody>' +
     t.map(function (x, i) {
-      return '<tr' + (i == 0 ? ' style="box-shadow:inset 3px 0 0 #ffd700"' : '') + '><td class="pos">' + (i + 1) + '</td><td class="team-cell"><span class="team-avatar">' + nm(x.k) + '</span>' + esc(T[x.k].name) + (champion() == x.k ? ' &#127942;' : '') + '</td><td>' + x.m + '</td><td>' + x.w + '</td><td>' + x.l + '</td><td>' + x.t + '</td><td class="pts">' + x.p + '</td><td>' + (x.nrr >= 0 ? '+' : '') + x.nrr.toFixed(2) + '</td><td>' + x.f + '</td><td>' + x.a + '</td><td>' + x.form.slice(-5).map(function (f) { return '<span class="vpl-dot vpl-' + f + '">' + f + '</span>'; }).join('') + '</td></tr>';
+      return '<tr' + (i == 0 ? ' style="box-shadow:inset 3px 0 0 #ffd700"' : '') + '><td class="pos">' + (i + 1) + '</td><td class="team-cell">' + V.av(x.k) + '' + esc(T[x.k].name) + (champion() == x.k ? ' &#127942;' : '') + '</td><td>' + x.m + '</td><td>' + x.w + '</td><td>' + x.l + '</td><td>' + x.t + '</td><td class="pts">' + x.p + '</td><td>' + (x.nrr >= 0 ? '+' : '') + x.nrr.toFixed(2) + '</td><td>' + x.f + '</td><td>' + x.a + '</td><td>' + x.form.slice(-5).map(function (f) { return '<span class="vpl-dot vpl-' + f + '">' + f + '</span>'; }).join('') + '</td></tr>';
     }).join('') + '</tbody>';
   var ch = champion(), w = $('.table-wrap');
   w.insertAdjacentHTML('afterend', '<div class="vpl-sec">' + (ch ? '<div class="vpl-res" style="font-size:1.3rem">&#127942; Season 02 Champions: ' + esc(T[ch].name) + '</div>' : '') + '<small style="color:#94a3b8">No playoffs: the team on top after all ' + tot + ' matches is the champion. ' + L.length + '/' + tot + ' matches completed. 2 pts for a win, 1 for a tie, 0 for a loss. Ranked by points, then wins, then NRR (average fantasy-point margin per match), then head-to-head.</small></div>');
