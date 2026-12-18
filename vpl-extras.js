@@ -92,7 +92,7 @@ function archive() {
     $('#vpl-sw').innerHTML = S.map(function (x, i) { return '<button class="vpl-btn' + (i == cur ? ' on' : '') + '" data-i="' + i + '">' + x.season + '</button>'; }).join('');
     $('#vpl-sd').innerHTML = '<h3>' + s.season + (s.live ? ' <small style="color:#fbbf24">(in progress)</small>' : '') + '</h3>' + (s.champ ? '<div class="vpl-res" style="font-size:1.1rem">&#127942; Champions: ' + esc(T[s.champ].name + (s.champ == 'hs' && s.season == 'Season 01' ? '' : '')) + (s.runner ? ' &nbsp;|&nbsp; Runner-up: ' + nm(s.runner) : '') + '</div>' : '') +
       '<div class="table-wrap"><table class="points-table"><thead><tr><th>Pos</th><th>Franchise</th><th>Owner</th><th>M</th><th>W</th><th>L</th><th>T</th><th>Pts</th><th>NRR</th></tr></thead><tbody>' +
-      s.rows.map(function (r, i) { return '<tr><td class="pos">' + (i + 1) + '</td><td class="team-cell">' + esc(r.name) + (r.k == s.champ ? ' &#127942;' : '') + '</td><td>' + esc(AR.owners[r.k] || '') + '</td><td>' + r.m + '</td><td>' + r.w + '</td><td>' + r.l + '</td><td>' + r.t + '</td><td class="pts">' + r.p + '</td><td>' + nrr(r.nrr) + '</td></tr>'; }).join('') + '</tbody></table></div>';
+      s.rows.map(function (r, i) { return '<tr><td class="pos">' + (i + 1) + '</td><td class="team-cell">' + V.av(r.k) + esc(r.name) + (r.k == s.champ ? ' &#127942;' : '') + '</td><td>' + esc(AR.owners[r.k] || '') + '</td><td>' + r.m + '</td><td>' + r.w + '</td><td>' + r.l + '</td><td>' + r.t + '</td><td class="pts">' + r.p + '</td><td>' + nrr(r.nrr) + '</td></tr>'; }).join('') + '</tbody></table></div>';
   }
   var A = {}; Object.keys(AR.owners).forEach(function (k) { A[k] = { k: k, s: 0, ti: 0, ru: 0, m: 0, w: 0, l: 0, t: 0, p: 0 }; });
   S.forEach(function (s) { s.rows.forEach(function (r) { var a = A[r.k]; if (!a) return; a.s++; a.m += r.m; a.w += r.w; a.l += r.l; a.t += r.t; a.p += r.p; }); if (s.champ) A[s.champ].ti++; if (s.runner) A[s.runner].ru++; });
@@ -123,7 +123,7 @@ function auction() {
   h += '<div class="vpl-sec"><h3>Top 10 buys</h3><div class="table-wrap"><table class="points-table"><thead><tr><th>#</th><th>Player</th><th>Team</th><th>Role</th><th>Price</th></tr></thead><tbody>' + sorted.slice(0, 10).map(function (p, i) { return '<tr><td class="pos">' + (i + 1) + '</td><td class="team-cell">' + pl(p) + (p.fo ? ' <small style="color:#ffd700">OVERSEAS</small>' : '') + '</td><td>' + nm(p.team) + '</td><td>' + p.role + '</td><td class="pts">' + f(p.price) + '</td></tr>'; }).join('') + '</tbody></table></div></div>';
   var tl = Object.keys(tm).map(function (k) { return tm[k]; }).sort(function (a, b) { return b.sp - a.sp; }), mxs = tl[0].sp || 1;
   h += '<div class="vpl-sec"><h3>Team spending</h3><div class="table-wrap"><table class="points-table"><thead><tr><th>Team</th><th>Players</th><th>Spent</th>' + (C.purse ? '<th>Purse left</th>' : '') + '<th>Avg</th><th>Top buy</th><th>Overseas</th><th style="min-width:120px"></th></tr></thead><tbody>' + tl.map(function (a) {
-    return '<tr><td class="team-cell"><span class="team-avatar">' + nm(a.k) + '</span>' + esc(T[a.k].name) + '</td><td>' + a.n + '</td><td class="pts">' + f(a.sp) + '</td>' + (C.purse ? '<td>' + f(C.purse - a.sp) + '</td>' : '') + '<td>' + f(a.sp / a.n) + '</td><td>' + (a.mx ? pl(a.mx) + ' (' + f(a.mx.price) + ')' : '-') + '</td><td>' + a.fo + '</td><td><div style="height:8px;border-radius:4px;background:linear-gradient(90deg,#ffd700,#4ade80);width:' + Math.round(a.sp / mxs * 100) + '%"></div></td></tr>'; }).join('') + '</tbody></table></div></div>';
+    return '<tr><td class="team-cell">' + V.av(a.k) + '' + esc(T[a.k].name) + '</td><td>' + a.n + '</td><td class="pts">' + f(a.sp) + '</td>' + (C.purse ? '<td>' + f(C.purse - a.sp) + '</td>' : '') + '<td>' + f(a.sp / a.n) + '</td><td>' + (a.mx ? pl(a.mx) + ' (' + f(a.mx.price) + ')' : '-') + '</td><td>' + a.fo + '</td><td><div style="height:8px;border-radius:4px;background:linear-gradient(90deg,#ffd700,#4ade80);width:' + Math.round(a.sp / mxs * 100) + '%"></div></td></tr>'; }).join('') + '</tbody></table></div></div>';
   var br = [['20+', 20, 1e9], ['10 - 20', 10, 20], ['5 - 10', 5, 10], ['2 - 5', 2, 5], ['Under 2', 0, 2]], bm = 1;
   br = br.map(function (b) { var n = all.filter(function (p) { return p.price >= b[1] && p.price < b[2]; }).length; bm = Math.max(bm, n); return [b[0], n]; });
   h += '<div class="vpl-sec"><h3>Price brackets</h3>' + br.map(function (b) { return '<div style="display:flex;align-items:center;gap:10px;margin:6px 0"><span style="width:80px;color:#94a3b8">' + b[0] + U + '</span><div style="height:14px;border-radius:7px;background:#ffd700;width:' + Math.max(2, Math.round(b[1] / bm * 70)) + '%"></div><b>' + b[1] + '</b></div>'; }).join('') + '</div>';
@@ -138,7 +138,8 @@ function auction() {
 
 /* ---------- 6) venues page ---------- */
 function venues() {
-  var el = $('#vpl-venues'), VN = V.VENUES; if (!el || !VN) return;
+  var el = $('#vpl-venues'), VN = V.VENUES; if (!el) return;
+  if (!VN) { VN = {}; Object.keys(T).forEach(function (k) { VN[k] = { img: k.toUpperCase() + 'stadium2.png', name: '', city: '', capacity: '', pitch: '', boundary: '', note: '' }; }); }
   var LG = V.FIX.map(function (f) { return [f, t.calc(f[0], [f[1], f[2]])]; }), dn = LG.filter(function (x) { return x[1] && x[1].done; });
   var lt = dn.reduce(function (s, x) { return s + x[1].hs + x[1].as; }, 0), la = dn.length ? lt / (dn.length * 2) : 0;
   function row(l, v) { return v ? '<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.07)"><span style="color:#94a3b8">' + l + '</span><b>' + esc(v) + '</b></div>' : ''; }
@@ -157,5 +158,7 @@ function venues() {
   }).join('') + '</div>';
 }
 
-[shareButtons, pwa, compare, archive, auction, venues].forEach(function (f) { try { f(); } catch (e) { console.error('VPL extras', f.name, e); } });
+function warn(m) { var d = document.createElement('div'); d.style.cssText = 'background:#7f1d1d;color:#fff;padding:12px 16px;text-align:center;font:600 .9rem Rajdhani,sans-serif;position:relative;z-index:950'; d.textContent = m; document.body.insertBefore(d, document.body.firstChild); }
+if ((V.VERSION || 0) < 7) warn('VPL: your vpl-data.js is out of date. Upload the latest vpl-data.js, then hard-refresh (Ctrl+Shift+R).');
+[shareButtons, pwa, compare, archive, auction, venues].forEach(function (f) { try { f(); } catch (e) { console.error('VPL extras', f.name, e); warn('VPL: ' + f.name + ' could not load (' + e.message + '). Re-upload vpl-engine.js, vpl-extras.js and vpl-data.js together.'); } });
 })();
