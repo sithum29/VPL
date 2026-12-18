@@ -308,3 +308,19 @@ window.VPL.VENUES = {
   srh: { img:'SRHstadium2.png', name:'', city:'Hobart',   capacity:'', pitch:'', boundary:'', note:'' },
   aba: { img:'ABAstadium2.png', name:'', city:'',         capacity:'', pitch:'', boundary:'', note:'' }
 };
+
+/* 8) LOGO SHIM - turns any round team badge that only shows a team code (JS, HS, ...) into the team logo.
+   Works even if an older vpl-engine.js is cached. Logo files are listed in VPL_TEAMS above. Do not edit. */
+(function () {
+  function fix() {
+    var T = window.VPL.TEAMS, map = {};
+    Object.keys(T).forEach(function (k) { if (T[k].logo) map[T[k].short] = T[k].logo; });
+    [].forEach.call(document.querySelectorAll('.team-avatar'), function (e) {
+      var c = e.textContent.trim();
+      if (e.querySelector('img') || e.hasAttribute('data-lf') || !map[c]) return;
+      e.style.padding = '0'; e.style.overflow = 'hidden'; e.style.background = 'transparent';
+      e.innerHTML = '<img src="' + map[c] + '" alt="' + c + '" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block" onerror="var p=this.parentNode;p.setAttribute(\'data-lf\',1);p.removeAttribute(\'style\');p.textContent=\'' + c + '\'">';
+    });
+  }
+  document.addEventListener('DOMContentLoaded', function () { fix(); new MutationObserver(fix).observe(document.body, { childList: true, subtree: true }); });
+})();
