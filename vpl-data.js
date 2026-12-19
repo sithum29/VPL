@@ -25,6 +25,15 @@ var VPL_RESULTS = {
         potm:'Haris Rauf',
         h:{ 'Mitch Marsh':[38,0,0,'15(6)',15,0], 'Bevon Jacobs':[105,0,30,'51(41)',51,0], 'Jack Edwards':[166,95,0,'55(18)',55,3], 'Joel Davies':[0,24,15,'0/8',0,0], 'Ben Dwarshuis':[8,64,0,'2/32',5,2], 'Sean Abbott':[0,-27,15,'0/35',0,0], 'Mark Chapman':[151,0,15,'66(35)',66,0], 'Liam Scott':[63,0,0,'36(32)',36,0], 'Haris Rauf':[0,306,0,'8/57',0,8], 'Sam Harper':[61,0,30,'39(34)',39,0] },
         a:{ 'Zak Crawley':[0,0,0,'1(3)',1,0], 'Jonny Bairstow':[26,0,0,'19(17)',19,0], 'Cooper Connolly':[10,63,0,'1/19',7,1], 'Tom Rogers':[1,71,0,'2/26',1,2], 'David Warner':[181,0,0,'76(46)',76,0], 'Jason Sangha':[0,0,0,'',0,0], 'Ben Stokes':[87,-7,15,'53(42)',53,0], 'Chris Green':[44,20,0,'19(9)',19,0], 'Lloyd Pope':[0,14,0,'1/51',0,1], 'Henry Thornton':[0,-28,0,'0/44',0,0], 'Adam Zampa':[-20,38,0,'0/21',0,0] } },
+   4: { s:'Live',
+        h:{ 'Tim Seifert':[70,0,0,'32(20)',32,0], 'Daniel Sams':[50,-7,15,'21(10)',21,0] },
+        a:{ 'Joel Davies':[-20,-6,15,'0(1)',0,0], 'Jack Edwards':[33,35,0,'1/32',18,1], 'Sean Abbott':[0,-12,0,'0/35',0,0], 'Hayden Kerr':[14,52,0,'2/21',7,2], 'Ben Dwarshuis':[15,41,0,'2/44',6,2] } },
+   5: { s:'Live',
+        h:{ 'Josh Philippe':[87,0,0,'42(27)',42,0] },
+        a:{ 'David Warner':[45,0,30,'26(22)',26,0], 'Ollie Davies':[18,0,15,'7(3)',7,0], 'Sam Konstas':[60,0,0,'32(24)',32,0], 'Chris Green':[51,22,0,'1/11',24,1] } },
+   6: { s:'Live',
+        h:{ 'Cameron Bancroft':[7,0,15,'6(6)',6,0], 'Trent Boult':[0,28,0,'1/35',0,1], 'Lockie Ferguson':[0,88,15,'3/38',0,3] },
+        a:{ 'Tim Seifert':[70,0,0,'32(20)',32,0], 'Daniel Sams':[50,-7,15,'21(10)',21,0] } },
 };
 
 /* 2) SETTINGS */
