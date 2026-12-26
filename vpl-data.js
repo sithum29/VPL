@@ -99,7 +99,6 @@ var VPL_SQUADS = {
             { name: 'Tim David', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/3619-bbl.png', foreign: false, price: 5 },
             { name: 'Marnus Labuschagne', img: '', foreign: false, price: 1 },
             { name: 'Tim Robinson', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/8421-bbl.png', foreign: true, price: 0.5 },
-            { name: 'Macalister Wright', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/950-bbl.png', foreign: false, price: 0.5 },
         ],
         bowlers: [
             { name: 'Xavier Bartlett', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/877-bbl.png', foreign: false, price: 6.1 },
@@ -117,6 +116,7 @@ var VPL_SQUADS = {
             { name: 'Jamie Overton', img: '', foreign: true, price: 5.4 },
             { name: 'Jerrssis Wadia', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/17219-bbl.png', foreign: false, price: 0.3 },
             { name: 'Jake Scott', img: '', foreign: false, price: 0.2 },
+            { name: 'Macalister Wright', img: 'https://static-files.cricket-australia.pulselive.com/headshots/440/950-bbl.png', foreign: false, price: 0.5 },
         ]
     },
     rcb: {
