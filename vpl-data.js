@@ -36,10 +36,10 @@ var VPL_RESULTS = {
         a:{ 'Tim Seifert':[96,0,0,'44(27)',44,0], 'Daniel Sams':[160,49,15,'2/24',73,2], 'Shai Hope':[215,0,0,'101(68)',101,0], 'Aaron Hardie':[33,27,0,'1/26',17,1], 'Will Malajczuk':[19,0,0,'6(1)',6,0], 'Mahli Beardman':[0,79,0,'2/24',0,2], 'Billy Stanlake':[-18,15,15,'2/80',2,2], 'Jake Fraser-McGurk':[530,0,30,'171(61)',171,0], 'Josh Brown':[-41,0,0,'0(3)',0,0], 'Ben Manenti':[2,-4,0,'2(2)',2,0], 'Nathan McAndrew':[0,71,0,'2/12',0,2] } },
    7: { s:'Live',
         h:{ 'Mitch Marsh':[92,0,15,'46(32)',46,0], 'Jack Edwards':[3,70,15,'2/30',4,2], 'Ben Dwarshuis':[54,24,0,'1/28',22,1], 'Sean Abbott':[0,3,0,'0/17',0,0], 'Jack Wildermuth':[47,8,0,'31(27)',31,0], 'Bevon Jacobs':[38,0,0,'25(23)',25,0], 'Sam Harper':[66,0,0,'34(25)',34,0] },
-        a:{ 'Spencer Johnson':[0,97,15,'2/26',0,2], 'Lachlan Shaw':[63,0,15,'36(28)',36,0], 'Max Bryant':[34,0,0,'19(14)',19,0], 'Tom Curran':[3,21,0,'1/37',4,1], 'Jhye Richardson':[46,29,45,'1/35',27,1], 'Hilton Cartwright':[38,0,15,'24(19)',24,0] } },
+        a:{ 'Spencer Johnson':[0,97,15,'2/26',0,2], 'Lachlan Shaw':[63,0,15,'36(28)',36,0], 'Max Bryant':[34,0,0,'19(14)',19,0], 'Tom Curran':[3,21,0,'1/37',4,1], 'Jhye Richardson':[46,29,45,'1/35',27,1], 'Hilton Cartwright':[38,0,15,'24(19)',24,0], 'Trent Boult':[0,67,0,'2/32',0,2], 'Michael Bracewell':[37,26,0,'1/19',23,1] } },
    8: { s:'Live',
-        h:{ 'Nathan McSweeney':[64,15,30,'1/15',43,1], 'Gurinder Sandhu':[0,78,0,'2/32',0,2], 'Tim Seifert':[74,0,0,'38(25)',38,0], 'Finn Allen':[109,0,0,'52(36)',52,0], 'Mahli Beardman':[0,93,0,'2/21',0,2], 'Aaron Hardie':[8,-19,15,'10(15)',10,0], 'Ashton Agar':[13,29,0,'1/34',11,1] },
-        a:{ 'Thomas Balkin':[0,28,15,'1/34',0,1], 'Hugh Weibgen':[-20,0,0,'0(1)',0,0], 'Ollie Davies':[-21,0,0,'0(3)',0,0], 'Cooper Connolly':[51,14,0,'27(20)',27,0] } },
+        h:{ 'Nathan McSweeney':[64,15,30,'1/15',43,1], 'Gurinder Sandhu':[0,78,0,'2/32',0,2], 'Tim Seifert':[74,0,0,'38(25)',38,0], 'Finn Allen':[109,0,0,'52(36)',52,0], 'Mahli Beardman':[0,93,0,'2/21',0,2], 'Aaron Hardie':[8,-19,15,'10(15)',10,0], 'Ashton Agar':[13,29,0,'1/34',11,1], 'Daniel Sams':[52,103,15,'3/31',20,3], 'Matt Hennig':[3,41,0,'1/21',5,1] },
+        a:{ 'Thomas Balkin':[0,28,15,'1/34',0,1], 'Hugh Weibgen':[-20,0,0,'0(1)',0,0], 'Ollie Davies':[-21,0,0,'0(3)',0,0], 'Cooper Connolly':[51,14,0,'27(20)',27,0], 'Chris Green':[61,146,15,'3/14',26,3], 'David Warner':[86,0,30,'40(25)',40,0], 'Jonny Bairstow':[24,0,0,'21(21)',21,0], 'Tom Rogers':[0,23,0,'1/37',2,1] } },
    9: { s:'Live',
         h:{ 'Josh Philippe':[44,0,15,'28(25)',28,0], 'Tim Robinson':[1,0,15,'1(2)',1,0], 'Lance Morris':[25,120,15,'4/42',11,4], 'Glenn Maxwell':[10,115,0,'3/17',5,3], 'Peter Siddle':[0,115,0,'2/13',0,2], 'Craig Overton':[2,6,45,'2(2)',2,0], 'Jamie Overton':[9,38,0,'1/31',6,1], 'Macalister Wright':[0,0,15,'',0,0] },
         a:{ 'Jack Edwards':[3,70,15,'2/30',4,2], 'Ben Dwarshuis':[54,24,0,'1/28',22,1], 'Sean Abbott':[0,3,0,'0/17',0,0], 'Jack Wildermuth':[47,8,0,'31(27)',31,0], 'Bevon Jacobs':[38,0,0,'25(23)',25,0], 'Sam Harper':[66,0,0,'34(25)',34,0] } },
@@ -53,7 +53,7 @@ var VPL_SETTINGS = {
      so earlier matches keep their original captain. [first match no. the captain applies from, 'Name'].
      Example:  js: [[1,'David Warner'],[12,'Steve Smith']]   (Smith is 2x from match 12 onward) */
   captainHistory: {
-    srh: [[1,'Nathan McSweeney'],[4,'Shai Hope'],[7,'Nathan McSweeney'],[10,'Shai Hope']],   // McSweeney captain for Round 3 (M7-M9), Hope again from M10
+    srh: [[1,'Nathan McSweeney'],[4,'Shai Hope'],[7,'Nathan McSweeney']],   // McSweeney captain from M7 onwards
     rcb: [[1,'Mitch Marsh'],[9,'Jack Edwards'],[10,'Mitch Marsh']],            // Edwards captain for M9 only
     // js: [[1,'David Warner'],[12,'Steve Smith']],
   },
