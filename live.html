@@ -11,18 +11,18 @@
 <style>
 :root{
   --bg:#03150b; --gold:#ffd700; --lime:#a3e635; --green:#22c55e; --red:#ef4444; --muted:#94a3b8;
-  --glass:rgba(4,22,13,.6); --line:rgba(163,230,53,.22); --acc:#a3e635;
+  --glass:rgba(4,22,13,.82); --line:rgba(163,230,53,.22); --acc:#a3e635;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{background:var(--bg);color:#e2e8f0;font-family:'Inter',sans-serif;min-height:100%}
 body{overflow-x:hidden}
-#stage{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:pan-y;cursor:grab}
+#stage{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
 #stage:active{cursor:grabbing}
 body.nogl{background:radial-gradient(ellipse at 50% 0,#0b3a1f,#03150b 70%)}
 #app{position:relative;z-index:1;pointer-events:none;min-height:100vh;display:grid;gap:12px;padding:12px;
-  grid-template-columns:minmax(290px,370px) 1fr minmax(290px,370px);
-  grid-template-rows:auto auto auto 1fr auto;
-  grid-template-areas:"top top top" "tabs tabs tabs" "home hud away" "home view away" "home feed away";
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:auto auto auto auto auto;
+  grid-template-areas:"top top" "tabs tabs" "hud hud" "view view" "home away" "feed feed";
 }
 #app>*{pointer-events:auto}
 .glass{background:var(--glass);border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 40px rgba(0,0,0,.45)}
@@ -55,9 +55,9 @@ body.nogl{background:radial-gradient(ellipse at 50% 0,#0b3a1f,#03150b 70%)}
 .chip.up{background:rgba(148,163,184,.18);color:#cbd5e1}
 @keyframes bl{50%{opacity:.55}}
 /* hud */
-.hud{grid-area:hud;padding:14px 16px;align-self:start;text-align:center;max-width:760px;width:100%;justify-self:center}
+.hud{grid-area:hud;padding:12px 16px;align-self:start;text-align:center;width:100%;position:relative;z-index:2}
 .hud .meta{font:600 .78rem 'Rajdhani';letter-spacing:.16em;color:var(--muted);display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap}
-.hud .row{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:10px 0 8px}
+.hud .row{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:8px auto 8px;max-width:900px}
 .hud .tm{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
 .hud .tm img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid var(--acc);background:#06210f}
 .hud .tm .n{font:700 .95rem 'Rajdhani';letter-spacing:.05em;color:#fff}
@@ -74,7 +74,7 @@ body.nogl{background:radial-gradient(ellipse at 50% 0,#0b3a1f,#03150b 70%)}
 .g.past{opacity:.55}
 .g.today:before{content:"\25CF  ";color:var(--red)}
 /* panels */
-.panel{padding:12px;max-height:calc(100vh - 190px);overflow:auto;scrollbar-width:thin}
+.panel{padding:12px;align-self:start}
 .panel.home{grid-area:home}.panel.away{grid-area:away}
 .panel h3{font:700 1rem 'Rajdhani';letter-spacing:.08em;display:flex;align-items:center;gap:8px;margin-bottom:2px;color:#fff}
 .panel h3 img{width:26px;height:26px;border-radius:50%;object-fit:cover}
@@ -101,10 +101,12 @@ body.nogl{background:radial-gradient(ellipse at 50% 0,#0b3a1f,#03150b 70%)}
 .flash{animation:fl 2.2s ease-out}
 @keyframes fl{0%{background:rgba(255,215,0,.5)}100%{background:transparent}}
 /* view / controls / feed */
-.view{grid-area:view;align-self:end;display:flex;flex-direction:column;gap:10px;min-height:120px;justify-content:flex-end}
-.ctrl{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
-.venue{text-align:center;font:600 .8rem 'Rajdhani';letter-spacing:.14em;color:#cbd5e1;text-shadow:0 2px 8px #000}
-.feed{grid-area:feed;padding:10px 12px;max-height:200px;overflow:auto;max-width:760px;width:100%;margin:0 auto;scrollbar-width:thin}
+.view{grid-area:view;position:relative}
+.stagebox{position:relative;height:clamp(360px,64vh,780px);border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#02100a;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.ctrl{position:absolute;left:0;right:0;bottom:10px;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;pointer-events:none}.ctrl .btn{pointer-events:auto;background:rgba(2,16,10,.65);backdrop-filter:blur(6px)}
+.ctrl .btn.on{background:var(--acc);color:#03150b}
+.venue{position:absolute;left:0;right:0;top:12px;pointer-events:none;text-align:center;font:600 .8rem 'Rajdhani';letter-spacing:.14em;color:#cbd5e1;text-shadow:0 2px 8px #000}
+.feed{grid-area:feed;padding:10px 12px;max-height:220px;overflow:auto;width:100%;scrollbar-width:thin}
 .feed h4{font:700 .78rem 'Rajdhani';letter-spacing:.16em;color:var(--lime);margin-bottom:6px}
 .ev{display:flex;gap:9px;font-size:.82rem;padding:4px 0;border-top:1px solid rgba(255,255,255,.06);align-items:baseline}
 .ev:first-of-type{border-top:0}
@@ -115,11 +117,15 @@ body.nogl{background:radial-gradient(ellipse at 50% 0,#0b3a1f,#03150b 70%)}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .empty{padding:18px 6px;text-align:center;color:var(--muted);font-size:.85rem}
 body.cinema .panel,body.cinema .feed,body.cinema .tabs,body.cinema .top .hide-c{display:none}
+body.cinema .stagebox{position:fixed;inset:0;height:auto;border-radius:0;border:0;z-index:0}
+body.cinema .hud{max-width:760px;justify-self:center;background:rgba(4,22,13,.72)}
+body.cinema .top{position:relative;z-index:2}
+body.cinema #app{align-content:start}
 body.nogl #stage{display:none}
 /* mobile */
 @media (max-width:980px){
   #app{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"top" "tabs" "view" "hud" "feed" "home" "away"}
-  .view{min-height:40vh}
+  .stagebox{height:42vh}
   .panel{max-height:none}
   .tab{flex-basis:210px}
   .hud .tm img{width:48px;height:48px}
@@ -128,7 +134,6 @@ body.nogl #stage{display:none}
 </style>
 </head>
 <body>
-<canvas id="stage" aria-label="3D stadium"></canvas>
 <div id="toast" class="toast"></div>
 <main id="app">
   <header class="top glass">
@@ -143,7 +148,7 @@ body.nogl #stage{display:none}
   <section class="hud glass" id="hud"></section>
   <aside class="panel home glass" id="homeP"></aside>
   <aside class="panel away glass" id="awayP"></aside>
-  <section class="view">
+  <section class="view"><div class="stagebox" id="box"><canvas id="stage" aria-label="3D stadium"></canvas>
     <div class="venue" id="venue"></div>
     <div class="ctrl" id="ctrl">
       <button class="btn on" data-cam="over"><i class="fas fa-binoculars"></i> Overview</button>
@@ -151,8 +156,7 @@ body.nogl #stage{display:none}
       <button class="btn" data-cam="stand"><i class="fas fa-people-group"></i> Stands</button>
       <button class="btn" data-cam="sky"><i class="fas fa-arrow-down"></i> Top</button>
       <button class="btn on" id="orbit"><i class="fas fa-rotate-right"></i> Orbit</button>
-    </div>
-  </section>
+    </div></div></section>
   <section class="feed glass"><h4>BBL GAMES THIS MATCH COVERS</h4><div id="bblRow" class="bbl" style="justify-content:flex-start;margin:0 0 10px"></div><h4>LIVE FEED</h4><div id="feed"></div></section>
 </main>
 
@@ -471,11 +475,12 @@ function initGL(){
   var panoMat=new THREE.MeshBasicMaterial({side:THREE.BackSide,fog:false,color:0x000000});
   function buildPano(){
     if(!pano.tex)return;
-    var R=300,vf=pano.base*Math.PI/180,needH=2*R*Math.tan(vf/2)*1.14,span=Math.min(5,needH*pano.aspect/R);
+    var R=300,vf=pano.base*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*cam.aspect),Hv=2*R*Math.tan(vf/2)*1.14,Wh=2*R*Math.tan(hf/2)*1.14;
+    var needH=Math.max(Hv,Wh/pano.aspect),span=Math.min(5.4,needH*pano.aspect/R);
     var g=new THREE.CylinderGeometry(R,R,needH,72,1,true,Math.PI-span/2,span),uv=g.attributes.uv;
     for(var i=0;i<uv.count;i++)uv.setX(i,1-uv.getX(i));
     if(pano.mesh){pano.mesh.geometry.dispose();pano.mesh.geometry=g}else{pano.mesh=new THREE.Mesh(g,panoMat);pano.mesh.renderOrder=-1;scene.add(pano.mesh)}
-    pano.span=span;pano.vroom=Math.max(0,Math.atan(1.14*Math.tan(vf/2))-vf/2)*.9;
+    pano.span=span;pano.vroom=Math.max(0,Math.atan(needH/2/R)-vf/2)*.9;
   }
   function panoUI(on){
     var L=on?[['over','fa-binoculars','Wide'],['pitch','fa-magnifying-glass-plus','Zoom'],['stand','fa-arrow-left','Left'],['sky','fa-arrow-right','Right']]:[['over','fa-binoculars','Overview'],['pitch','fa-bullseye','Pitch'],['stand','fa-people-group','Stands'],['sky','fa-arrow-down','Top']];
@@ -510,10 +515,10 @@ function initGL(){
     var s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthTest:false,fog:false}));var k=pano.on?.8:1;s.scale.set(34*k,8.5*k,1);s.position.set(x,y,z);s.renderOrder=9;scene.add(s);labels.push({s:s,t:0,y0:y})}
 
   /* camera rig */
-  function overR(){return innerWidth<innerHeight?360:innerWidth<1100?300:265}
+  function overR(){return cam.aspect<1?360:cam.aspect<1.5?270:235}
   var rig={th:.6,el:.72,r:520,ty:5,tx:0,tz:0},goal={th:.6,el:.72,r:overR(),ty:5,tx:0,tz:0},drag=null,auto=!REDUCE,hold=0;
   var PRE={over:{el:.72,r:overR(),ty:5,tx:0,tz:0},pitch:{el:.14,r:34,ty:3,tx:0,tz:-6,th:0},stand:{el:.2,r:88,ty:6,tx:0,tz:0,th:1.05},sky:{el:1.45,r:210,ty:0,tx:0,tz:0}};
-  function preset(k){if(pano.on){hold=k=='over'?0:10;pano.gpit=k=='pitch'?-.01:0;pano.gfov=k=='pitch'?pano.base*.6:pano.base;pano.gyaw=k=='stand'?-9:k=='sky'?9:0;$$('#ctrl [data-cam]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-cam')==k)});return}var p=PRE[k];for(var q in p)goal[q]=p[q];if(p.th==null)goal.th=goal.th;hold=0;
+  function preset(k){if(pano.on){hold=k=='over'?0:10;pano.gpit=k=='pitch'?-pano.vroom*.85:-pano.vroom*.5;pano.gfov=k=='pitch'?pano.base*.6:pano.base;pano.gyaw=k=='stand'?-9:k=='sky'?9:0;$$('#ctrl [data-cam]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-cam')==k)});return}var p=PRE[k];for(var q in p)goal[q]=p[q];if(p.th==null)goal.th=goal.th;hold=0;
     $$('#ctrl [data-cam]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-cam')==k)});}
   canvas.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);hold=6});
   canvas.addEventListener('pointermove',function(e){if(!drag)return;if(pano.on){var s=cam.fov/pano.base;pano.yaw-=(e.clientX-drag.x)*.0035*s;pano.gyaw=pano.yaw;pano.gpit=pano.gpit+(e.clientY-drag.y)*.0012*s;drag.x=e.clientX;drag.y=e.clientY;hold=6;return}goal.th-=(e.clientX-drag.x)*.006;goal.el=Math.max(.06,Math.min(1.5,goal.el+(e.clientY-drag.y)*.005));drag.x=e.clientX;drag.y=e.clientY;hold=6;rig.th=goal.th});
@@ -523,11 +528,11 @@ function initGL(){
   $('#orbit').onclick=function(){auto=!auto;this.classList.toggle('on',auto)};
   $('#orbit').classList.toggle('on',auto);
 
-  function resize(){var w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;
+  function resize(){var bx=$('#box'),w=Math.max(200,bx.clientWidth),h=Math.max(200,bx.clientHeight);R.setSize(w,h,false);cam.aspect=w/h;
     /* on narrow screens keep the whole bowl in frame */
-    pano.base=w<h?66:48;cam.fov=pano.base;pano.gfov=pano.base;
-    if(w>=980&&!pano.on)cam.setViewOffset(w,h,0,-Math.round(h*.1),w,h);else cam.clearViewOffset();cam.updateProjectionMatrix();buildPano()}
-  addEventListener('resize',resize);resize();
+    pano.base=w<h?66:(w<560?56:48);cam.fov=pano.base;pano.gfov=pano.base;
+    cam.clearViewOffset();cam.updateProjectionMatrix();buildPano()}
+  addEventListener('resize',resize);if(window.ResizeObserver)new ResizeObserver(resize).observe($('#box'));resize();
 
   var clock=new THREE.Clock(),T0=0;
   function frame(){
@@ -538,7 +543,7 @@ function initGL(){
     if(pano.on){
       pano.fade=Math.min(1,pano.fade+dt*1.6);panoMat.color.setScalar(pano.fade);
       var vf=cam.fov*Math.PI/180,hf=2*Math.atan(Math.tan(vf/2)*cam.aspect),room=Math.max(0,pano.span/2-hf/2-.012);
-      if(auto&&!drag&&!hold){pano.t+=dt;pano.gyaw=room*(innerWidth<innerHeight?.92:.7)*Math.sin(pano.t*.13)}
+      if(auto&&!drag&&!hold){pano.t+=dt;pano.gyaw=room*(cam.aspect<1?.92:.7)*Math.sin(pano.t*.13);pano.gpit=-pano.vroom*(.5+.4*Math.sin(pano.t*.07+1))}
       pano.gyaw=Math.max(-room,Math.min(room,pano.gyaw));
       pano.yaw+=(pano.gyaw-pano.yaw)*k;pano.yaw=Math.max(-room,Math.min(room,pano.yaw));
       pano.gpit=Math.max(-pano.vroom,Math.min(pano.vroom,pano.gpit));pano.pit+=(pano.gpit-pano.pit)*k;
