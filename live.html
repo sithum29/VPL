@@ -258,7 +258,7 @@ function nk(n){var a=String(n).toLowerCase().replace(/[^a-z ]/g,'').trim().split
 function score(s){
   var bat=0,bowl=0,k;
   if(s.batted){bat=s.runs;for(k=1;k<=Math.floor(s.runs/25);k++)bat+=5*k;
-    var sr=s.runs-s.faced;bat+=sr>0?sr*2:sr/2;bat+=s.fours+3*s.sixes;if(s.out&&!s.runs)bat-=20}
+    var sr=s.runs-s.faced;bat+=sr>0?sr*2:Math.trunc(sr/2);bat+=s.fours+3*s.sixes;if(s.out&&!s.runs)bat-=20}
   if(s.bowled){for(k=1;k<=s.wk;k++)bowl+=25+5*(k-1);
     var ec=s.balls*1.5-s.conc;bowl+=ec>0?ec*2:ec;bowl+=s.dots+15*s.md-s.wides-s.nb-s.f4-3*s.f6}
   return [Math.trunc(bat),Math.trunc(bowl),15*(s.ct+s.ro)+20*s.st];
