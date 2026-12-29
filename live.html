@@ -399,7 +399,12 @@ function nextFx(){
 /* ============ BROADCAST STUDIO: 16:9 images from the live data ============ */
 var BS={tab:'score',perf:0,imgs:{},seen:null,fresh:0};
 var PAL=[['#04140a','#0f5132','#ffd700'],['#0b1030','#1e3a8a','#38bdf8'],['#250a2e','#6b21a8','#f472b6'],['#2b0a0a','#9a3412','#fbbf24']];
-function bImg(u){if(!u)return null;var i=BS.imgs[u];if(!i){i=BS.imgs[u]=new Image();i.crossOrigin='anonymous';i.onload=function(){drawStudio()};i.src=u}return i.complete&&i.naturalWidth?i:null}
+/* photos must be CORS-enabled to be saved into an image: try the host, then the free wsrv.nl image proxy */
+function bImg(u){
+  if(!u)return null;var i=BS.imgs[u];
+  if(!i){var abs=new URL(u,location.href).href,tries=[abs+(abs.indexOf('?')<0?'?':'&')+'bs=1','https://wsrv.nl/?w=600&output=png&url='+encodeURIComponent(abs)];
+    i=BS.imgs[u]=new Image();i.crossOrigin='anonymous';i.onload=function(){drawStudio()};i.onerror=function(){if(tries.length)i.src=tries.shift()};i.src=tries.shift()}
+  return i.complete&&i.naturalWidth?i:null}
 function T_(x,s,px,py,size,color,align,max,font){x.fillStyle=color||'#fff';x.textAlign=align||'left';x.font='900 '+size+'px '+(font||'Rajdhani')+', Arial, sans-serif';x.fillText(String(s),px,py,max||1600)}
 function box(x,a,b,w,h,c){x.fillStyle=c;x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,14);else x.rect(a,b,w,h);x.fill()}
 function face(x,n,cx,cy,r,ring){
