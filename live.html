@@ -304,15 +304,15 @@ function spotGame(){
   return G2[G2.length-1];
 }
 function pullLive(){
-  var games=roundGames();if(LIVE.busy||!games.length)return;LIVE.busy=true;
+  var games=roundGames();if(!games.length){clearTimeout(LIVE.retry);LIVE.retry=setTimeout(pullLive,2000);return}if(LIVE.busy)return;LIVE.busy=true;
   var dates=games.map(function(g){return g.iso}).filter(function(v,i,a){return a.indexOf(v)==i&&v<=localIso(1)});
   Promise.all(dates.map(function(iso){return eventsFor(iso).then(function(ids){
-    return Promise.all(ids.map(function(id){var key=iso+'#'+id;if(LIVE.p[key]&&LIVE.p[key].done)return;
+    return Promise.all(ids.map(function(id){if((LIVE.done=LIVE.done||{})[id])return;
       return getJ(ESPN+'site/v2/sports/cricket/'+LEAGUE+'/summary?event='+id).then(function(j){
         var c=((j.header||{}).competitions||[])[0]||{},names=(c.competitors||[]).map(function(x){return x.team.displayName}).join('|'),state=((c.status||{}).type||{}).state;
         var day=c.date?new Intl.DateTimeFormat('en-CA',{timeZone:TZ}).format(new Date(c.date)):'';
         games.forEach(function(g){var cl=clubsIn(g.name);if(g.iso==day&&cl.length==2&&cl.every(function(k){return names.indexOf(ST.V.BBL.CLUBS[k].name)>-1})){
-          LIVE.games[g.iso+g.name]={state:state,key:key};LIVE.p[key]={clubs:cl,players:parseSummary(j),done:state=='post'}}});
+          var key=g.iso+g.name;LIVE.games[key]={state:state};LIVE.p[key]={iso:g.iso,clubs:cl,players:parseSummary(j)};LIVE.done[id]=state=='post'}});
       }).catch(function(){});
     }));
   })})).then(function(){LIVE.busy=false;applyLive();detectFx();var ev=diff();renderAll(true);if(G&&ev.length)G.celebrate(ev.filter(function(e){return e.id==ST.mid}))})
@@ -321,7 +321,7 @@ function pullLive(){
 function totalsFor(name){
   var club=clubOf(name),k=nk(name),t=null;
   var days=roundGames().map(function(q){return q.iso});
-  Object.keys(LIVE.p).forEach(function(key){if(days.indexOf(key.split('#')[0])<0)return;var g=LIVE.p[key],s=g.players[k];if(!s||g.clubs.indexOf(club)<0||!(s.batted||s.bowled||s.ct||s.st||s.ro))return;
+  Object.keys(LIVE.p).forEach(function(key){var g=LIVE.p[key];if(days.indexOf(g.iso)<0)return;var s=g.players[k];if(!s||g.clubs.indexOf(club)<0||!(s.batted||s.bowled||s.ct||s.st||s.ro))return;
     var v=score(s);t=t||{v:[0,0,0],note:[],runs:0,wk:0};t.v=t.v.map(function(x,i){return x+v[i]});t.runs+=s.runs;t.wk+=s.wk;
     if(s.batted)t.note.push(s.runs+'('+s.faced+')');if(s.bowled)t.note.push(s.wk+'/'+s.conc);if(s.ct+s.st+s.ro)t.note.push((s.ct+s.st+s.ro)+' field')});
   return t;
@@ -364,12 +364,17 @@ var FXQ=[],FXB=false;
 function detectFx(){
   var now={},mine={};
   roundMatches(ST.round).forEach(function(id){var x=ST.xi[id];if(x&&x.xi)['home','away'].forEach(function(s){Object.keys(x.xi[s]).forEach(function(g){x.xi[s][g].forEach(function(n){if(n)mine[nk(n)+clubOf(n)]=n})})})});
-  Object.keys(LIVE.p).forEach(function(key){var g=LIVE.p[key];Object.keys(g.players).forEach(function(k){var s=g.players[k];g.clubs.forEach(function(c){if(mine[k+c])now[key+k]={n:mine[k+c],six:s.sixes,four:s.fours,wk:s.wk,ct:s.ct+s.st+s.ro}})})});
+  Object.keys(LIVE.p).forEach(function(key){var g=LIVE.p[key];Object.keys(g.players).forEach(function(k){var s=g.players[k];g.clubs.forEach(function(c){if(mine[k+c]&&(LIVE.games[key]||{}).state=='in')now[key+k]={n:mine[k+c],six:s.sixes,four:s.fours,wk:s.wk,ct:s.ct+s.st+s.ro}})})});
   if(LIVE.prev)Object.keys(now).forEach(function(k){var a=LIVE.prev[k]||{six:0,four:0,wk:0,ct:0},b=now[k];
     [['six','SIX!'],['wk','WICKET!'],['four','FOUR!'],['ct','OUT!']].forEach(function(t){if(b[t[0]]>a[t[0]]&&Object.keys(LIVE.prev).some(function(p){return p.indexOf(k.split(/[a-z]\|/)[0])==0}))fx(t[0],t[1],b.n)})});
   LIVE.prev=now;
 }
-function fx(type,word,name){FXQ.push([type,word,name]);if(!FXB)nextFx()}
+var FXT=0,FXR=0;
+function fx(type,word,name){if(document.hidden||FXQ.length>=2)return;FXQ.push([type,word,name]);if(!FXB)nextFx()}
+function endFx(){clearTimeout(FXT);cancelAnimationFrame(FXR);var cv=$('#fxc');cv.getContext('2d').clearRect(0,0,cv.width,cv.height);$('#fx').className='';nextFx()}
+function stopFx(){FXQ=[];if(FXB)endFx()}
+addEventListener('keydown',function(e){if(e.key=='Escape')stopFx()});
+addEventListener('pointerdown',stopFx);
 function nextFx(){
   var e=FXQ.shift();if(!e){FXB=false;return}FXB=true;
   var el=$('#fx'),cv=$('#fxc'),x=cv.getContext('2d'),w=cv.width=innerWidth,h=cv.height=innerHeight,P=[],t0=performance.now(),last=0;
@@ -382,8 +387,9 @@ function nextFx(){
         for(var i=0;i<(e[0]=='six'?110:60);i++){var a=Math.random()*6.28,v=Math.random()*7+1;P.push({x:cx,y:cy,u:Math.cos(a)*v,v:Math.sin(a)*v,l:1,h:hh})}}
       x.lineWidth=3;P=P.filter(function(p){p.l-=.014;p.v+=.09;p.u*=.98;p.x+=p.u;p.y+=p.v;x.strokeStyle='hsla('+p.h+',100%,65%,'+Math.max(0,p.l)+')';x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.u*2,p.y-p.v*2);x.stroke();return p.l>0});
     }
-    if(age<2800)requestAnimationFrame(step);else{el.className='';x.clearRect(0,0,w,h);nextFx()}
+    if(age<2500)FXR=requestAnimationFrame(step);
   })(t0);
+  FXT=setTimeout(endFx,2600); /* always ends, even if animation frames stall */
 }
 
 /* ------------------------------------------------------------------ rendering */
@@ -746,7 +752,7 @@ Promise.all(roundMatches(ST.round).map(loadXI)).then(function(){renderAll(true);
 diff();renderAll();if(G)G.intro();
 ST.hash=0;setUpd(true);poll(true);
 setInterval(function(){poll(false)},POLL_MS);
-$('#demo').onclick=function(){fx('six','SIX!','Test player');fx('four','FOUR!','Test player');fx('wk','WICKET!','Test player')};
+$('#demo').onclick=function(){stopFx();fx('six','SIX!','Test player')};
 })();
 </script>
 </body>
