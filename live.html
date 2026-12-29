@@ -444,7 +444,7 @@ function drawStudio(){
   var p=PAL[(Math.floor(Date.now()/120000)+(live?0:1))%4]; /* colours rotate every 2 minutes */
   var list=perfs();
   if(BS.tab=='score'){
-    frame_(x,live?'LIVE SCOREBOARD':'SCOREBOARD','Round '+ST.round,p);
+    frame_(x,live?'LIVE SCOREBOARD':'SCOREBOARD','Round '+(ST.round+1),p);
     cs.slice(0,3).forEach(function(c,i){var y=165+i*238;box(x,40,y,1520,220,'#00000066');
       [[0,c.hr,c.hs,c.as],[1,c.ar,c.as,c.hs]].forEach(function(q){var s=q[0],k=c.t[s],edge=s?1530:70,al=s?'right':'left';
         x.fillStyle=col(k);x.fillRect(s?1546:40,y,14,220);T_(x,T[k].name,edge,y+55,40,'#fff',al,440);
