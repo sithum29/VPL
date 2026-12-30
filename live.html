@@ -142,7 +142,7 @@ body.nogl #stage{display:none}
 <body>
 <canvas id="stage" aria-label="3D stadium"></canvas>
 <div id="toast" class="toast"></div>
-<div id="studio" hidden><div><button class="btn on" data-t="score">Scoreboard</button><button class="btn" data-t="day">Matchday</button><button class="btn" data-t="players">Featured players</button><button class="btn" data-t="perf">Performances</button></div><div id="bpick"></div><div><button class="btn" id="bsave">⬇ Download</button><button class="btn" id="bshare">Share</button><button class="btn" id="bclose">✕ Back to match center</button></div><canvas id="bcv" width="1600" height="900"></canvas></div>
+<div id="studio" hidden><div><button class="btn on" data-t="score">Scoreboard</button><button class="btn" data-t="day">Matchday</button><button class="btn" data-t="players">Featured players</button><button class="btn" data-t="perf">Performances</button><button class="btn" data-t="xi">Playing XIs</button></div><div id="bpick"></div><div><button class="btn" id="bsave">⬇ Download</button><button class="btn" id="bshare">Share</button><button class="btn" id="bclose">✕ Back to match center</button></div><canvas id="bcv" width="1600" height="900"></canvas></div>
 <div id="fx" aria-live="polite"><canvas id="fxc"></canvas><b></b><span></span></div>
 <main id="app">
   <header class="top glass">
@@ -471,6 +471,17 @@ function drawStudio(){
         var cols=Math.max(3,Math.ceil(names.length/2)),w=360/cols,r=Math.min(40,w/2-6);
         names.forEach(function(m,k){var px=50+j*380+w*(k%cols+.5),py=y+75+Math.floor(k/cols)*100;face(x,m[0],px,py,r,col(m[1]));T_(x,m[0].split(' ').slice(-1)[0],px,py+r+22,20,'#fff','center',w-4)});
         if(!names.length)T_(x,'–',230+j*380,y+125,40,'#ffffff55','center')})});
+  }else if(BS.tab=='xi'){
+    var mi=Math.min(BS.match||0,ms.length-1),X=ST.xi[ms[mi]],m=cs[mi];
+    frame_(x,'PLAYING XIs','Round '+(ST.round+1)+' • '+T[m.t[0]].short+' v '+T[m.t[1]].short,p);
+    ['home','away'].forEach(function(sd,s){var ox=30+s*780,list_=[],roles={batters:'BAT',wk:'WK',allRounders:'AR',bowlers:'BOWL'};
+      box(x,ox,150,760,730,'#00000066');x.fillStyle=col(m.t[s]);x.fillRect(ox,150,760,10);T_(x,T[m.t[s]].name,ox+380,205,42,'#fff','center',720);
+      if(!X||!X.xi){T_(x,'Team not announced yet',ox+380,500,36,p[2],'center');return}
+      Object.keys(roles).forEach(function(g){(X.xi[sd][g]||[]).forEach(function(n){if(n)list_.push([n,roles[g]])})});
+      list_.forEach(function(q,k){var row=Math.floor(k/4),inRow=Math.min(4,list_.length-row*4),cx=ox+380+(k%4-(inRow-1)/2)*185,cy=285+row*175,cap=capOf(m.t[s],ms[mi])==q[0];
+        face(x,q[0],cx,cy,55,cap?p[2]:col(m.t[s]));
+        T_(x,q[0]+(cap?' (C)':''),cx,cy+82,26,cap?p[2]:'#fff','center',178);T_(x,q[1]+' • '+(clubOf(q[0])||''),cx,cy+107,20,'#ffffffaa','center',178)});
+      var em=(X.xi[sd].emergency||[]).filter(Boolean);if(em.length)T_(x,'Emergencies: '+em.join(', '),ox+380,858,24,'#ffffffcc','center',730)});
   }else{
     var f=list[Math.min(BS.perf,list.length-1)];
     if(!f){frame_(x,'PERFORMANCES','Waiting for a 50, 100, 3+ wickets or 100+ VPL points',p)}
@@ -480,7 +491,7 @@ function drawStudio(){
       T_(x,f.s.runs+' runs • '+f.s.fours+'x4 '+f.s.sixes+'x6 • '+f.s.wk+'/'+f.s.conc+' • '+(f.s.ct+f.s.st+f.s.ro)+' fielding',762,660,36,'#fff','left',790);
       T_(x,'VPL POINTS THIS GAME: '+f.pts,762,730,44,p[2],'left',790)}
   }
-  var pick=$('#bpick'),html=BS.tab=='perf'?list.map(function(f,i){return '<button class="btn'+(i==BS.perf?' on':'')+'" data-p="'+i+'">'+esc(f.head+' '+f.n)+'</button>'}).join(''):BS.tab=='score'?'':dayList().map(function(d){return '<button class="btn'+(d==bDay()?' on':'')+'" data-d="'+d+'">'+fmtDate(d)+'</button>'}).join('');
+  var pick=$('#bpick'),html=BS.tab=='perf'?list.map(function(f,i){return '<button class="btn'+(i==BS.perf?' on':'')+'" data-p="'+i+'">'+esc(f.head+' '+f.n)+'</button>'}).join(''):BS.tab=='score'?'':BS.tab=='xi'?ms.slice(0,3).map(function(id,i){return '<button class="btn'+(i==(BS.match||0)?' on':'')+'" data-m="'+i+'">'+esc(T[cs[i].t[0]].short+' v '+T[cs[i].t[1]].short)+'</button>'}).join(''):dayList().map(function(d){return '<button class="btn'+(d==bDay()?' on':'')+'" data-d="'+d+'">'+fmtDate(d)+'</button>'}).join('');
   if(pick._h!==html){pick._h=html;pick.innerHTML=html}
 }
 function perfBadge(){
@@ -496,7 +507,7 @@ function initStudio(){
   $('#studio').onclick=function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;
     if(b.id=='bclose'){$('#studio').hidden=true;return}
     if(d.t){BS.tab=d.t;$$('#studio [data-t]').forEach(function(q){q.classList.toggle('on',q==b)})}
-    if(d.p)BS.perf=+d.p;if(d.d)BS.day=d.d;
+    if(d.p)BS.perf=+d.p;if(d.m)BS.match=+d.m;if(d.d)BS.day=d.d;
     if(b.id=='bsave')bFile(function(f){var a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click()});
     if(b.id=='bshare')bFile(function(f){if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]}).catch(function(){});else alert('Sharing is not available here. Use Download.')});
     drawStudio()};
